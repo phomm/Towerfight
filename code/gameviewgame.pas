@@ -11,7 +11,7 @@ uses
   CastleVectors, CastleUIControls, CastleControls, CastleKeysMouse, CastleComponentSerialize, 
   CastleScene, CastleScenecore, castleviewport, x3dnodes, castlesoundengine,
 // Own
-  gameentities, roomcomponent, gameoptions;
+  gameentities, roomcomponent, gameoptions, Behaviors;
 
 type
   TViewGame = class(TCastleView)
@@ -50,7 +50,9 @@ type
     FPosFrom, FPosTo: TVector2;
     FAnimateWeaponTicks, FGameTicks: Integer;
     FRoomFight: TRoomComponent;
-    LPlayingSound: TCastlePlayingSound;
+    FPlayingSound: TCastlePlayingSound;
+    FLevelupMoveBehavior: TMoveUpBehavior;
+    FLevelUpLifetimeBehavior: TLifeTimeBehavior;
     FLesson: Integer;
     Lessons: array[1..2, 1..5] of record L: string; Done: Boolean; end;
     procedure ButtonDefeatClick(Sender: TObject);
@@ -94,7 +96,7 @@ uses
 // Castle  
   CastleLog, castlefonts, castleColors,
 // Own
-  Common, imagescomponent, AudioComponent, Behaviors, gameloghandler,
+  Common, imagescomponent, AudioComponent, gameloghandler,
   GameViewDefeat, gameviewmain, gameviewwin, gameviewformula, 
   gameviewdialog, gameviewcredits, gameviewbanzai, gameviewscore;
 
@@ -138,8 +140,6 @@ end;
 
 procedure TViewGame.Start();
 var 
-  LMoveBehavior: TMoveUpBehavior;
-  LLifetimeBehavior: TLifeTimeBehavior;
   LTextColor: TCastleColor;
   procedure SetupTowers();
   var
@@ -197,14 +197,10 @@ var
         if Assigned(LLessonLabel) then
           Lessons[LTowerIndex, LStockindex].L := LLessonLabel.Text.Text;
       end;
-    LCycleBehavior := TMoveCycleBehavior(SceneLessonArrow.FindBehavior(TMoveCycleBehavior));
-    if not Assigned(LCycleBehavior) then
-    begin
-      LCycleBehavior := TMoveCycleBehavior.Create(SceneLessonArrow);
-      LCycleBehavior.AmplitudeY := 40;
-      LCycleBehavior.SpeedY:= 10;
-      SceneLessonArrow.AddBehavior(LCycleBehavior);
-    end;
+    LCycleBehavior := TMoveCycleBehavior.Create(SceneLessonArrow);
+    LCycleBehavior.AmplitudeY := 40;
+    LCycleBehavior.SpeedY:= 10;
+    SceneLessonArrow.AddBehavior(LCycleBehavior);
     FLesson := 1;
     for LIndex := Low(LessonOrder) to High(LessonOrder) do
       Lessons[LessonOrder[LIndex].T, LessonOrder[LIndex].S].Done := False;
@@ -233,19 +229,17 @@ begin
   TimerGame.OnTimer := TimerGameTick;
   TimerGame.Exists := UseTimer() and not IsSchool();
   
-  LMoveBehavior := TMoveUpBehavior.Create(ViewportLevelUp);
-  LMoveBehavior.SpeedX := 200;
-  LMoveBehavior.SpeedY := 500;
-  LLifetimeBehavior := TLifeTimeBehavior.Create(ViewportLevelUp);
-  TextLevelUp.AddBehavior(LMoveBehavior);
-  TextLevelUp.AddBehavior(LLifetimeBehavior);
+  FLevelupMoveBehavior := TMoveUpBehavior.Create(ViewportLevelUp);
+  FLevelUpLifetimeBehavior := TLifeTimeBehavior.Create(ViewportLevelUp);
+  TextLevelUp.AddBehavior(FLevelupMoveBehavior);
+  TextLevelUp.AddBehavior(FLevelUpLifetimeBehavior);
   TextLevelUp.Exists := False;
   LTextColor := TextLevelUp.Color;
   TextLevelUp.CustomFont := Container.DefaultFont as TCastleFont;
   TextLevelUp.Color := LTextColor;
-  LPlayingSound := TCastlePlayingSound.Create(Self);
-  LPlayingSound.Sound := SoundTimer;
-  LPlayingSound.Loop := True;
+  FPlayingSound := TCastlePlayingSound.Create(Self);
+  FPlayingSound.Sound := SoundTimer;
+  FPlayingSound.Loop := True;
 
   FPause := True;
   FGameTicks := GameSeconds[Difficulty()];
@@ -542,7 +536,15 @@ begin
   ViewportLevelUp.Translation := FRoomFight.LocalToContainerPosition(FRoomFight.Size * Vector2(0.25, -1), False);
   TextLevelUp.Translation := Vector3(0, 0, 0);
   TextLevelUp.Caption := '+' + FRoomFight.ImageLeft.Tag.ToString();
-  (TextLevelUp.FindBehavior(TLifeTimeBehavior) as TLifeTimeBehavior).Reset();
+  FLevelupMoveBehavior.SpeedX := 400 * (Random(4) - 2);
+  FLevelupMoveBehavior.SpeedY := 900;
+  FLevelupMoveBehavior.Attenuation := 0.95;
+  if (FLevelupMoveBehavior.SpeedX = 0) and (FLevelupMoveBehavior.SpeedY = 0) then
+  begin
+    FLevelupMoveBehavior.SpeedX := 400;
+    FLevelupMoveBehavior.SpeedY := 900;
+  end;
+  FLevelUpLifetimeBehavior.Reset();
   TextLevelUp.Exists := True;
 end;
 
@@ -646,7 +648,7 @@ procedure TViewGame.RunScoreAnim();
 const 
   SpeedupInterval = 0.01;
 begin
-  LPlayingSound.Stop();
+  FPlayingSound.Stop();
   TimerGame.IntervalSeconds := SpeedupInterval; // speedup countdown if present
   ViewWin.Score := Map.Score(IIF(UseTimer, FGameTicks, 0));
   ViewScore.Show(1 + FGameTicks * SpeedupInterval, FRoomFight.LocalToContainerPosition(
@@ -661,7 +663,7 @@ begin
   if (FGameTicks = DangerSeconds) and not ViewScore.IsShown then
   begin
     ButtonGameTime.CustomTextColor := Red;
-    SoundEngine.Play(LPlayingSound);
+    SoundEngine.Play(FPlayingSound);
   end;
   if FGameTicks >= 0 then
     VisualizeTime();
