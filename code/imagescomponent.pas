@@ -26,6 +26,7 @@ type
     constructor Create(AOwner: TComponent); override;
     function ImageUrl(APicture: NActorPicture): string;
     function WeaponUrl(AWeaponIndex: Integer): string;
+    function GetImageUrl(const AName: string): string;
   end;
 
 function Images(): TImagesComponent;
@@ -85,6 +86,16 @@ end;
 function TImagesComponent.WeaponUrl(AWeaponIndex: Integer): string;
 begin
   Result := FWeaponImages[AWeaponIndex].ImageUrl;
+end;
+
+function TImagesComponent.GetImageUrl(const AName: string): string;
+var
+  LImage: TCastleBitmapFont;
+begin
+  Result := '';
+  LImage := FindComponent(AName) as TCastleBitmapFont;
+  if Assigned(LImage) then
+    Result := LImage.ImageUrl;
 end;
 
 initialization
