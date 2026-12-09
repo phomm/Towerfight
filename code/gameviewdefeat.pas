@@ -33,9 +33,9 @@ implementation
 
 uses
 // Castle
-  CastleSoundEngine, CastleLog,
+  CastleSoundEngine,
 // Own
-  gameviewmain, audiocomponent, gameoptions, gameviewcredits, bonuscomponent, gameentities;
+  gameviewmain, audiocomponent, gameoptions, gameviewcredits, bonuscomponent, gameentities, GameLogHandler;
 
 constructor TViewDefeat.Create(AOwner: TComponent);
 begin
@@ -52,7 +52,7 @@ procedure TViewDefeat.Start;
     I: Integer;
   begin
     //GroupBonus.Clear();
-    AppliedBonus := 0;
+    ClearBonuses();
     for I := 1 to MaxAvailableBonuses do
       begin
         LBonusComponent := TBonusComponent.Create(GroupBonus);
@@ -69,8 +69,6 @@ begin
   SoundEngine.LoopingChannel[0].Sound := Audio.RandomLoseTheme;
   SoundEngine.LoopingChannel[0].Sound.Volume := 5 * MusicLevel() / 100;
   LoadBonuses();
-  WriteLnLog('Dead. Level: ' + TMap.Map.Hero.Level.ToString);
-
 end;
 
 procedure TViewDefeat.ButtonBonusClick(Sender: TObject);
@@ -82,7 +80,7 @@ begin
       with TBonusComponent(GroupBonus.Controls[I]) do
         Pressed := ControlBonus = Sender;
   AppliedBonus := TComponent(Sender).Tag;
-  WriteLnLog('Applied bonus: ' + AppliedBonus.ToString + ' - ' + Bonuses[AppliedBonus].Name);
+  WriteAnalyticsLog('Applied bonus: ' + AppliedBonus.ToString + ' - ' + Bonuses[AppliedBonus].Name);
 end;
 
 procedure TViewDefeat.ButtonMenuClick(Sender: TObject);
