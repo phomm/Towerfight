@@ -82,6 +82,7 @@
         {
           "$$ClassName" : "TCastleVerticalGroup",
           "Name" : "VerticalGroup1",
+          "Spacing" : 5.0000000000000000E+001,
           "TranslationPersistent" : {
             "$$ClassName" : "TCastleVector2Persistent",
             "X" : 7.0000000000000000E+002
@@ -97,6 +98,7 @@
                 "Green" : 1.0000000000000000E+000,
                 "Red" : 1.0000000000000000E+000
               },
+              "FontScale" : 1.5000000000000000E+000,
               "Name" : "LabelBonus",
               "Text" : [
                 "Death offers you a trade for your soul"
@@ -110,7 +112,7 @@
               "Spacing" : 4.0000000000000000E+001,
               "TranslationPersistent" : {
                 "$$ClassName" : "TCastleVector2Persistent",
-                "Y" : -2.4000001907348633E+001
+                "Y" : -8.6000000000000000E+001
               },
               "VerticalAnchorParent" : "vpTop",
               "VerticalAnchorSelf" : "vpTop"

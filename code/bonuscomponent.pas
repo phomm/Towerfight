@@ -42,7 +42,7 @@ type
 
 const
   MaxAvailableBonuses = 3;
-  Bonuses: array[1..10] of RBonus = (
+  Bonuses: array[1..11] of RBonus = (
     (Name: 'Shuriken'; Description: '+2 extra|shurikens'; ImageId: 'WeaponPlus'; 
       Value: 2; Chance: 30; Group: ggWeapon; SubGroup: sgShuriken),
     (Name: 'Kunai'; Description: '+2 extra|kunais'; ImageId: 'WeaponMinus'; 
@@ -62,12 +62,13 @@ const
     (Name: 'Shinobi'; Description: 'Escape|1 deadly|mistake'; ImageId: 'WeaponPlus'; 
       Value: 1; Chance: 1; Group: ggExtra; SubGroup: sgNone),
     (Name: 'Lucky'; Description: 'Reroll|all these'; ImageId: 'WeaponPlus'; 
+      Value: 1; Chance: 1; Group: ggExtra; SubGroup: sgNone),
+    (Name: 'Eternal'; Description: 'Always|win fights|but can not|use weapons'; ImageId: 'WeaponPlus'; 
       Value: 1; Chance: 1; Group: ggExtra; SubGroup: sgNone)
   );
 
-
-
-var AppliedBonus: Integer = 0;
+function AppliedBonus(): Integer;
+procedure ApplyBonus(AValue: Integer);
 procedure ClearBonuses();
 
 implementation
@@ -81,13 +82,25 @@ uses
   Common, imagescomponent;
 
 var
+  TheAppliedBonus: Integer = 0;
   PickedBonuses: array[1..MaxAvailableBonuses] of RBonus;
+
+function AppliedBonus(): Integer;
+begin
+  Result := TheAppliedBonus;
+end;
+
+procedure ApplyBonus(AValue: Integer);
+begin
+  Assert((AValue >= Low(Bonuses)) and (AValue <= High(Bonuses)), 'Invalid bonus index: ' + IntToStr(AValue));
+  TheAppliedBonus := AValue;
+end;
 
 procedure ClearBonuses();
 var
   I: Integer;
 begin
-  AppliedBonus := 0;
+  TheAppliedBonus := 0;
   for I := Low(PickedBonuses) to High(PickedBonuses) do
   begin
     PickedBonuses[I].Name := '';

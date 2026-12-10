@@ -79,7 +79,7 @@ begin
     if GroupBonus.Controls[I] is TBonusComponent then
       with TBonusComponent(GroupBonus.Controls[I]) do
         Pressed := ControlBonus = Sender;
-  AppliedBonus := TComponent(Sender).Tag;
+  ApplyBonus(TComponent(Sender).Tag);
   WriteAnalyticsLog('Applied bonus: ' + AppliedBonus.ToString + ' - ' + Bonuses[AppliedBonus].Name);
 end;
 

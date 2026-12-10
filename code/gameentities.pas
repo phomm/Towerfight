@@ -156,7 +156,7 @@ uses
 // Castle  
   castlelog,
 // Own  
-  Common, gameviewgame, imagescomponent;
+  Common, gameviewgame, imagescomponent, bonuscomponent;
 
 const
   SchoolLevel = 8;
@@ -203,6 +203,12 @@ var
   LHeroArmed: Boolean;
   LLootWeapon, LLootChanceModifier: Integer;
   LIsMiniBoss: Boolean;
+  function LevelUp(AValue: Integer): Integer;
+  begin
+    if (AppliedBonus = 0) or (Bonuses[AppliedBonus()].Group <> ggExp) then
+      Exit(AValue);
+    Result := Ceil(AValue * (1 + Bonuses[AppliedBonus()].Value / 100));
+  end;
 begin
   if not HasEnemy() then
     Exit(True);
@@ -212,7 +218,7 @@ begin
   begin
     //WritelnLog(Format('Hero level %d defeated enemy level %d in tower %d stock %d', 
     //  [TMap.Map.Hero.Level, FActors[0].Level, TMap.Map.HeroTowerIndex, TMap.Map.HeroStockIndex]));
-    ALevelUp := FActors[0].Level div Max(1, TMap.Map.HeroTowerIndex * 2);
+    ALevelUp := LevelUp(FActors[0].Level div Max(1, TMap.Map.HeroTowerIndex * 2));
     TMap.Map.Hero.Level := TMap.Map.Hero.Level + ALevelUp;
     LLootChanceModifier := IIF(FActors[0] is TBoss, 0, IIF(LIsMiniBoss, 100, 1));
     FActors.Delete(0);
@@ -547,6 +553,16 @@ end;
 constructor THero.Create(AOwner: TComponent);
 var
   LAntiDifficulty: Integer;
+  function WeaponBonus(AWeapon: NHeroWeapon): Integer;
+  begin
+    Result := 0;
+    if (AppliedBonus = 0) or (Bonuses[AppliedBonus()].Group <> ggWeapon) then
+      Exit;
+    if ((AWeapon = hwPlus) and (Bonuses[AppliedBonus()].SubGroup = sgShuriken)) or
+      ((AWeapon = hwMinus) and (Bonuses[AppliedBonus()].SubGroup = sgKunai)) or
+      ((AWeapon = hwMultiply) and (Bonuses[AppliedBonus()].SubGroup = sgStars)) then
+      Result := Bonuses[AppliedBonus()].Value;
+  end;  
 begin
   inherited Create(AOwner);
   FAssetId := Images.ImageUrl(apHero);
@@ -556,9 +572,9 @@ begin
   begin
     LAntiDifficulty := Ord(High(NDifficulty)) - Ord(Difficulty());
     FLevel := 4 + Random(4) + Random(4) + Random(4 + LAntiDifficulty);
-    FWeapons[hwPlus] := 2 + Random(2 + LAntiDifficulty div 2);
-    FWeapons[hwMinus] := 1 + Random(2 + LAntiDifficulty div 2);
-    FWeapons[hwMultiply] := 1 + Random(2 + LAntiDifficulty div 2);
+    FWeapons[hwPlus] := 2 + Random(2 + LAntiDifficulty div 2) + WeaponBonus(hwPlus);
+    FWeapons[hwMinus] := 1 + Random(2 + LAntiDifficulty div 2) + WeaponBonus(hwMinus);
+    FWeapons[hwMultiply] := 1 + Random(2 + LAntiDifficulty div 2) + WeaponBonus(hwMultiply);
   end;
 end;
 
