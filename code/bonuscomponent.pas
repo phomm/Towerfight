@@ -31,45 +31,48 @@ type
   end;
 
   NGroup = (ggNone, ggWeapon, ggKill, ggExtra, ggExp);
-  NSubGroup = (sgNone, sgShuriken, sgKunai, sgStars, sgLucky);
+  NSubGroup = (sgNone, sgShuriken, sgKunai, sgStar, sgLucky, sgBanish, sgEternal);
 
   RBonus = record
     Name, Description, ImageId: string;
     Value, Chance: Integer;
     Group: NGroup;
-    SubGroup: NSubGroup;
+    Sub: NSubGroup;
   end;
 
 const
   MaxAvailableBonuses = 3;
   Bonuses: array[1..11] of RBonus = (
     (Name: 'Shuriken'; Description: '+2 extra|shurikens'; ImageId: 'WeaponPlus'; 
-      Value: 2; Chance: 30; Group: ggWeapon; SubGroup: sgShuriken),
+      Value: 2; Chance: 30; Group: ggWeapon; Sub: sgShuriken),
     (Name: 'Kunai'; Description: '+2 extra|kunais'; ImageId: 'WeaponMinus'; 
-      Value: 2; Chance: 30; Group: ggWeapon; SubGroup: sgKunai),
+      Value: 2; Chance: 30; Group: ggWeapon; Sub: sgKunai),
     (Name: 'Ninja|Stars'; Description: '+2 extra|stars'; ImageId: 'WeaponMultiply'; 
-      Value: 2; Chance: 30; Group: ggWeapon; SubGroup: sgStars),
+      Value: 2; Chance: 30; Group: ggWeapon; Sub: sgStar),
     (Name: 'Shuriken'; Description: '+5 extra|shurikens'; ImageId: 'WeaponPlus'; 
-      Value: 5; Chance: 5; Group: ggWeapon; SubGroup: sgShuriken),
+      Value: 5; Chance: 5; Group: ggWeapon; Sub: sgShuriken),
     (Name: 'Kunai'; Description: '+5 extra|kunais'; ImageId: 'WeaponMinus'; 
-      Value: 5; Chance: 5; Group: ggWeapon; SubGroup: sgKunai),
+      Value: 5; Chance: 5; Group: ggWeapon; Sub: sgKunai),
     (Name: 'Ninja|Stars'; Description: '+5 extra|stars'; ImageId: 'WeaponMultiply'; 
-      Value: 5; Chance: 5; Group: ggWeapon; SubGroup: sgStars),
-    (Name: 'Banish'; Description: 'Kill 1|usual enemy|regardless|of his power'; ImageId: 'WeaponPlus'; 
-      Value: 1; Chance: 1; Group: ggKill; SubGroup: sgNone),
-    (Name: 'Sensei'; Description: 'Gain 5%|extra level|from enemies'; ImageId: 'WeaponPlus'; 
-      Value: 5; Chance: 5; Group: ggExp; SubGroup: sgNone),
+      Value: 5; Chance: 5; Group: ggWeapon; Sub: sgStar),
+    (Name: 'Banish'; Description: 'Kill 1|usual enemy|regardless|of his power'; 
+      ImageId: 'WeaponPlus'; Value: 1; Chance: 1; Group: ggKill; Sub: sgBanish),
+    (Name: 'Sensei'; Description: 'Gain 5%|extra level|from enemies'; 
+      ImageId: 'WeaponPlus'; Value: 5; Chance: 5; Group: ggExp; Sub: sgNone),
     (Name: 'Shinobi'; Description: 'Escape|1 deadly|mistake'; ImageId: 'WeaponPlus'; 
-      Value: 1; Chance: 1; Group: ggExtra; SubGroup: sgNone),
+      Value: 1; Chance: 1; Group: ggExtra; Sub: sgNone),
     (Name: 'Lucky'; Description: 'Reroll|all these|bonuses'; ImageId: 'WeaponPlus'; 
-      Value: 1; Chance: 1; Group: ggExtra; SubGroup: sgLucky),
-    (Name: 'Eternal'; Description: 'Always|win fights|but can not|use weapons'; ImageId: 'WeaponPlus'; 
-      Value: 1; Chance: 1; Group: ggExtra; SubGroup: sgNone)
+      Value: 1; Chance: 1; Group: ggExtra; Sub: sgLucky),
+    (Name: 'Eternal'; Description: 'Always|win fights|but can not|use weapons|and no timer'; 
+      ImageId: 'WeaponPlus'; Value: 1; Chance: 1; Group: ggKill; Sub: sgEternal)
   );
 
 function AppliedBonus(): Integer;
 procedure ApplyBonus(AValue: Integer);
 procedure ClearBonuses();
+function HasBonus(ASub: NSubGroup; out ABonus: RBonus; AGroup: NGroup = ggNone): Boolean;
+function WeaponBonus(AWeapon: NSubGroup): Integer;
+function IsEternal(): Boolean;
 
 implementation
 
@@ -88,6 +91,28 @@ var
 function AppliedBonus(): Integer;
 begin
   Result := TheAppliedBonus;
+end;
+
+function HasBonus(ASub: NSubGroup; out ABonus: RBonus; AGroup: NGroup = ggNone): Boolean;
+begin
+  FillChar(ABonus, Sizeof(RBonus), 0);
+  if TheAppliedBonus = 0 then 
+    Exit(False);
+  ABonus := Bonuses[TheAppliedBonus];
+  Result := (ASub = ABonus.Sub) and ((AGroup = ggNone) or (AGroup = ABonus.Group));
+end;
+
+function WeaponBonus(AWeapon: NSubGroup): Integer;
+var 
+  LBonus: RBonus;
+begin
+  Result := IIF(HasBonus(AWeapon, LBonus), LBonus.Value, 0);
+end;
+function IsEternal(): Boolean;
+var
+  LBonus: RBonus;
+begin
+  Result := HasBonus(sgEternal, LBonus);
 end;
 
 procedure ApplyBonus(AValue: Integer);
@@ -109,7 +134,7 @@ begin
     PickedBonuses[I].Value := 0;
     PickedBonuses[I].Chance := 0;
     PickedBonuses[I].Group := ggWeapon;
-    PickedBonuses[I].SubGroup := sgNone;
+    PickedBonuses[I].Sub := sgNone;
   end;
 end;
 
@@ -155,7 +180,7 @@ begin
       for J := Low(PickedBonuses) to High(PickedBonuses) do
         if (PickedBonuses[J].Name <> '') and
           (PickedBonuses[J].Group = ggWeapon) and
-          (PickedBonuses[J].SubGroup = Bonuses[I].SubGroup) then
+          (PickedBonuses[J].Sub = Bonuses[I].Sub) then
           Eligible[I] := False;
 
     if Eligible[I] then

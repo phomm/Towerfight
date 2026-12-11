@@ -96,7 +96,7 @@ uses
 // Castle  
   CastleLog, castlefonts, castleColors,
 // Own
-  Common, imagescomponent, AudioComponent, gameloghandler,
+  Common, imagescomponent, AudioComponent, bonuscomponent, gameloghandler, 
   GameViewDefeat, gameviewmain, gameviewwin, gameviewformula, 
   gameviewdialog, gameviewcredits, gameviewbanzai, gameviewscore;
 
@@ -227,7 +227,7 @@ begin
   TimerBlood.OnTimer := TimerBloodTick;
   TimerHint.OnTimer := TimerHintTick;
   TimerGame.OnTimer := TimerGameTick;
-  TimerGame.Exists := UseTimer() and not IsSchool();
+  TimerGame.Exists := UseTimer() and not IsSchool() and not IsEternal;
   
   FLevelupMoveBehavior := TMoveUpBehavior.Create(ViewportLevelUp);
   FLevelUpLifetimeBehavior := TLifeTimeBehavior.Create(ViewportLevelUp);
@@ -650,7 +650,7 @@ const
 begin
   FPlayingSound.Stop();
   TimerGame.IntervalSeconds := SpeedupInterval; // speedup countdown if present
-  ViewWin.Score := Map.Score(IIF(UseTimer, FGameTicks, 0));
+  ViewWin.Score := Map.Score(IIF(UseTimer and not IsEternal, FGameTicks, 0));
   ViewScore.Show(1 + FGameTicks * SpeedupInterval, FRoomFight.LocalToContainerPosition(
     FRoomFight.Size * Vector2(-1, -1), False));
 end;
@@ -682,7 +682,7 @@ end;
 
 procedure TViewGame.VisualizeTime();
 begin
-  if UseTimer() and not IsSchool() then
+  if UseTimer() and not IsSchool() and not IsEternal then
     ButtonGameTime.Caption := Format('%.2d:%.2d', [FGameTicks div 60, FGameTicks mod 60])
   else
     ButtonGameTime.Caption := '';

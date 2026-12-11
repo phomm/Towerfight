@@ -38,6 +38,7 @@ type
     FWeapon: NHeroWeapon;
     procedure Die();
     function GetWeapon(AIndex: NHeroWeapon): Byte;
+    function GetVisual(): string; override;
   public
     constructor Create(AOwner: TComponent); override;
     property Dead: Boolean read FDead;
@@ -213,7 +214,7 @@ begin
   if not HasEnemy() then
     Exit(True);
   LIsMiniBoss := FActors[0] is TMiniBoss;
-  Result := TMap.Map.Hero.Level >= FActors[0].Level;
+  Result := IIF(IsEternal, True, TMap.Map.Hero.Level >= FActors[0].Level);
   if Result then
   begin
     //WritelnLog(Format('Hero level %d defeated enemy level %d in tower %d stock %d', 
@@ -553,16 +554,6 @@ end;
 constructor THero.Create(AOwner: TComponent);
 var
   LAntiDifficulty: Integer;
-  function WeaponBonus(AWeapon: NHeroWeapon): Integer;
-  begin
-    Result := 0;
-    if (AppliedBonus = 0) or (Bonuses[AppliedBonus()].Group <> ggWeapon) then
-      Exit;
-    if ((AWeapon = hwPlus) and (Bonuses[AppliedBonus()].SubGroup = sgShuriken)) or
-      ((AWeapon = hwMinus) and (Bonuses[AppliedBonus()].SubGroup = sgKunai)) or
-      ((AWeapon = hwMultiply) and (Bonuses[AppliedBonus()].SubGroup = sgStars)) then
-      Result := Bonuses[AppliedBonus()].Value;
-  end;  
 begin
   inherited Create(AOwner);
   FAssetId := Images.ImageUrl(apHero);
@@ -572,9 +563,9 @@ begin
   begin
     LAntiDifficulty := Ord(High(NDifficulty)) - Ord(Difficulty());
     FLevel := 4 + Random(4) + Random(4) + Random(4 + LAntiDifficulty);
-    FWeapons[hwPlus] := 2 + Random(2 + LAntiDifficulty div 2) + WeaponBonus(hwPlus);
-    FWeapons[hwMinus] := 1 + Random(2 + LAntiDifficulty div 2) + WeaponBonus(hwMinus);
-    FWeapons[hwMultiply] := 1 + Random(2 + LAntiDifficulty div 2) + WeaponBonus(hwMultiply);
+    FWeapons[hwPlus] := Ord(not IsEternal) * (2 + Random(2 + LAntiDifficulty div 2) + WeaponBonus(sgShuriken));
+    FWeapons[hwMinus] := Ord(not IsEternal) * (1 + Random(2 + LAntiDifficulty div 2) + WeaponBonus(sgKunai));
+    FWeapons[hwMultiply] := Ord(not IsEternal) * (1 + Random(2 + LAntiDifficulty div 2) + WeaponBonus(sgStar));
   end;
 end;
 
@@ -597,6 +588,11 @@ end;
 procedure THero.GiveWeapon(AWeapon: NHeroWeapon);
 begin
   Inc(FWeapons[AWeapon]);
+end;
+
+function THero.GetVisual(): string;
+begin
+  Result := IIF(IsEternal, '', inherited);
 end;
 
 constructor TMiniBoss.Create(AOwner: TComponent; ATower, AStock: Integer);

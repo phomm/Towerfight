@@ -76,6 +76,7 @@ procedure TViewDefeat.LoadBonuses();
 procedure TViewDefeat.ButtonBonusClick(Sender: TObject);
 var
   I: Integer;
+  LBonus: RBonus;
 begin
   for I := 0 to GroupBonus.ControlsCount - 1 do
     if GroupBonus.Controls[I] is TBonusComponent then
@@ -83,8 +84,8 @@ begin
         Pressed := ControlBonus = Sender;
   ApplyBonus(TComponent(Sender).Tag);
   WriteAnalyticsLog('Applied bonus: ' + AppliedBonus.ToString + ' - ' + Bonuses[AppliedBonus].Name);
-  if Bonuses[Appliedbonus].SubGroup = sgLucky then
-    LoadBonuses(); 
+  if HasBonus(sgLucky, LBonus) then
+    LoadBonuses();
 end;
 
 procedure TViewDefeat.ButtonMenuClick(Sender: TObject);
