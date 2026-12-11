@@ -31,7 +31,7 @@ type
   end;
 
   NGroup = (ggNone, ggWeapon, ggKill, ggExtra, ggExp);
-  NSubGroup = (sgNone, sgShuriken, sgKunai, sgStars);
+  NSubGroup = (sgNone, sgShuriken, sgKunai, sgStars, sgLucky);
 
   RBonus = record
     Name, Description, ImageId: string;
@@ -61,8 +61,8 @@ const
       Value: 5; Chance: 5; Group: ggExp; SubGroup: sgNone),
     (Name: 'Shinobi'; Description: 'Escape|1 deadly|mistake'; ImageId: 'WeaponPlus'; 
       Value: 1; Chance: 1; Group: ggExtra; SubGroup: sgNone),
-    (Name: 'Lucky'; Description: 'Reroll|all these'; ImageId: 'WeaponPlus'; 
-      Value: 1; Chance: 1; Group: ggExtra; SubGroup: sgNone),
+    (Name: 'Lucky'; Description: 'Reroll|all these|bonuses'; ImageId: 'WeaponPlus'; 
+      Value: 1; Chance: 1; Group: ggExtra; SubGroup: sgLucky),
     (Name: 'Eternal'; Description: 'Always|win fights|but can not|use weapons'; ImageId: 'WeaponPlus'; 
       Value: 1; Chance: 1; Group: ggExtra; SubGroup: sgNone)
   );

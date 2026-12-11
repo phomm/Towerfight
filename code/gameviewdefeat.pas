@@ -24,6 +24,7 @@ type
     procedure ButtonMenuClick(Sender: TObject);
     procedure ButtonBonusClick(Sender: TObject);
     procedure BackToMenu();
+    procedure LoadBonuses();
   end;
 
 var
@@ -45,24 +46,6 @@ begin
 end;
 
 procedure TViewDefeat.Start;
-  procedure LoadBonuses();
-  var 
-    LBonusComponent: TBonusComponent;
-    LBonusUI: TCastleUserInterface;
-    I: Integer;
-  begin
-    //GroupBonus.Clear();
-    ClearBonuses();
-    for I := 1 to MaxAvailableBonuses do
-      begin
-        LBonusComponent := TBonusComponent.Create(GroupBonus);
-        LBonusUI := FactoryBonus.ComponentLoad(GroupBonus, LBonusComponent) as TCastleUserInterface;
-        LBonusComponent.Init();
-        LBonusComponent.InsertFront(LBonusUI); 
-        LBonusComponent.OnClick := ButtonBonusClick;
-        GroupBonus.InsertFront(LBonusComponent);
-      end;
-  end;
 begin
   inherited;
   ButtonMenu.OnClick := ButtonMenuClick;
@@ -70,6 +53,25 @@ begin
   SoundEngine.LoopingChannel[0].Sound.Volume := 5 * MusicLevel() / 100;
   LoadBonuses();
 end;
+
+procedure TViewDefeat.LoadBonuses();
+  var 
+    LBonusComponent: TBonusComponent;
+    LBonusUI: TCastleUserInterface;
+    I: Integer;
+  begin
+    GroupBonus.ClearControls();
+    ClearBonuses();
+    for I := 1 to MaxAvailableBonuses do
+      begin
+        LBonusComponent := TBonusComponent.Create(GroupBonus);
+        LBonusUI := FactoryBonus.ComponentLoad(GroupBonus, LBonusComponent) as TCastleUserInterface;
+        LBonusComponent.Init();
+        LBonusComponent.InsertFront(LBonusUI);
+        LBonusComponent.OnClick := ButtonBonusClick;
+        GroupBonus.InsertFront(LBonusComponent);
+      end;
+  end;
 
 procedure TViewDefeat.ButtonBonusClick(Sender: TObject);
 var
@@ -81,6 +83,8 @@ begin
         Pressed := ControlBonus = Sender;
   ApplyBonus(TComponent(Sender).Tag);
   WriteAnalyticsLog('Applied bonus: ' + AppliedBonus.ToString + ' - ' + Bonuses[AppliedBonus].Name);
+  if Bonuses[Appliedbonus].SubGroup = sgLucky then
+    LoadBonuses(); 
 end;
 
 procedure TViewDefeat.ButtonMenuClick(Sender: TObject);
