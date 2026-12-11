@@ -98,6 +98,7 @@ type
     property Actors: TObjectList<TActor> read FActors;
     function HasEnemy(): Boolean;
     function PickWeapon(): NHeroWeapon;
+    function CanWinFight(): Boolean;
   end;
 
   TTower = class(TComponent)
@@ -199,22 +200,27 @@ begin
   inherited Destroy();
 end;
 
+function TRoom.CanWinFight(): Boolean;
+begin
+  Result := IIF(IsEternal, True, TMap.Map.Hero.Level >= FActors[0].Level);
+end;
+
 function TRoom.Fight(out ALevelUp: Integer): Boolean;
 var
   LHeroArmed: Boolean;
   LLootWeapon, LLootChanceModifier: Integer;
   LIsMiniBoss: Boolean;
   function LevelUp(AValue: Integer): Integer;
+  var
+    LBonus: RBonus;
   begin
-    if (AppliedBonus = 0) or (Bonuses[AppliedBonus()].Group <> ggExp) then
-      Exit(AValue);
-    Result := Ceil(AValue * (1 + Bonuses[AppliedBonus()].Value / 100));
+    Result := IfThen(HasBonus(sgNone, LBonus, ggExp), Ceil(AValue * (1 + LBonus.Value / 100)), AValue);
   end;
 begin
   if not HasEnemy() then
     Exit(True);
   LIsMiniBoss := FActors[0] is TMiniBoss;
-  Result := IIF(IsEternal, True, TMap.Map.Hero.Level >= FActors[0].Level);
+  Result := CanWinFight();
   if Result then
   begin
     //WritelnLog(Format('Hero level %d defeated enemy level %d in tower %d stock %d', 

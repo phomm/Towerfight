@@ -31,7 +31,7 @@ type
   end;
 
   NGroup = (ggNone, ggWeapon, ggKill, ggExtra, ggExp);
-  NSubGroup = (sgNone, sgShuriken, sgKunai, sgStar, sgLucky, sgBanish, sgEternal);
+  NSubGroup = (sgNone, sgShuriken, sgKunai, sgStar, sgLucky, sgBanish, sgEternal, sgShinobi);
 
   RBonus = record
     Name, Description, ImageId: string;
@@ -59,8 +59,8 @@ const
       ImageId: 'WeaponPlus'; Value: 1; Chance: 1; Group: ggKill; Sub: sgBanish),
     (Name: 'Sensei'; Description: 'Gain 5%|extra level|from enemies'; 
       ImageId: 'WeaponPlus'; Value: 5; Chance: 5; Group: ggExp; Sub: sgNone),
-    (Name: 'Shinobi'; Description: 'Escape|1 deadly|mistake'; ImageId: 'WeaponPlus'; 
-      Value: 1; Chance: 1; Group: ggExtra; Sub: sgNone),
+    (Name: 'Shinobi'; Description: '1 time|sneak into|deadly enemy|chamber and|not be seen';
+      ImageId: 'WeaponPlus'; Value: 1; Chance: 1; Group: ggExtra; Sub: sgShinobi),
     (Name: 'Lucky'; Description: 'Reroll|all these|bonuses'; ImageId: 'WeaponPlus'; 
       Value: 1; Chance: 1; Group: ggExtra; Sub: sgLucky),
     (Name: 'Eternal'; Description: 'Always|win fights|but can not|use weapons|and no timer'; 
@@ -73,6 +73,7 @@ procedure ClearBonuses();
 function HasBonus(ASub: NSubGroup; out ABonus: RBonus; AGroup: NGroup = ggNone): Boolean;
 function WeaponBonus(AWeapon: NSubGroup): Integer;
 function IsEternal(): Boolean;
+function IsShinobi(): Boolean;
 
 implementation
 
@@ -108,11 +109,19 @@ var
 begin
   Result := IIF(HasBonus(AWeapon, LBonus), LBonus.Value, 0);
 end;
+
 function IsEternal(): Boolean;
 var
   LBonus: RBonus;
 begin
   Result := HasBonus(sgEternal, LBonus);
+end;
+
+function IsShinobi(): Boolean;
+var
+  LBonus: RBonus;
+begin
+  Result := HasBonus(sgShinobi, LBonus);
 end;
 
 procedure ApplyBonus(AValue: Integer);

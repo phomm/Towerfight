@@ -478,6 +478,11 @@ begin
   LActor := LRoom.Actors[0];
   LActor.Reveal();
   ARoom.SetEnemy(LActor);
+  if IsShinobi and not Map.HeroRoom.CanWinFight() then
+  begin
+    ClearBonuses();
+    Exit;
+  end;
   if Map.HeroRoom.Fight({out} LLevelUp) then
   begin
     SoundEngine.Play(Audio.RandomFightSound);
