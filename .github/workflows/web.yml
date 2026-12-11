@@ -28,7 +28,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           submodules: recursive
 
@@ -47,7 +47,7 @@ jobs:
 
       - name: Restore cached FPC (trunk + wasm32) and Pas2js
         id: cache-tools
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v5
         with:
           path: ${{ env.TOOLS }}
           key: cge-web-tools-v2-${{ env.FPC_COMMIT }}
@@ -85,7 +85,7 @@ jobs:
 
       - name: Save toolchain cache
         if: steps.cache-tools.outputs.cache-hit != 'true'
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v5
         with:
           path: ${{ env.TOOLS }}
           key: cge-web-tools-v2-${{ env.FPC_COMMIT }}
@@ -126,7 +126,7 @@ jobs:
           ls -lh dist.zip
 
       - name: Upload web project artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: web-project
           path: dist.zip
