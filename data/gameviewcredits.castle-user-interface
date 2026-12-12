@@ -398,7 +398,7 @@
                 "Kill the Dragon and regain peace",
                 "",
                 "Enemy Level (EL) is a formula,",
-                "Solve and Win if Your Level >= EL  ",
+                "Solve and <font color=\"#0000FF\">Win</font> if Your Level <font color=\"#0000FF\">>=</font> EL  ",
                 "and gain Levelups, otherwise <font color=\"#FF0000\">Lose</font>",
                 "In First tower you gain +Level ",
                 "same as EL, with every next tower",
@@ -482,7 +482,6 @@
           "HorizontalAnchorParent" : "hpMiddle",
           "HorizontalAnchorSelf" : "hpMiddle",
           "Name" : "GroupWeapon",
-          "Spacing" : 1.0000000000000000E+001,
           "VerticalAnchorParent" : "vpMiddle",
           "VerticalAnchorSelf" : "vpMiddle",
           "$Children" : [
@@ -491,60 +490,7 @@
               "AutoSizeToChildren" : true,
               "HorizontalAnchorParent" : "hpMiddle",
               "HorizontalAnchorSelf" : "hpMiddle",
-              "Name" : "Group2",
-              "VerticalAnchorParent" : "vpTop",
-              "VerticalAnchorSelf" : "vpTop",
-              "$Children" : [
-                {
-                  "$$ClassName" : "TCastleImageControl",
-                  "Content" : {
-                    "$$ClassName" : "TCastleImagePersistent",
-                    "Url" : "castle-data:/resources/tf-weapons.png"
-                  },
-                  "HorizontalAnchorParent" : "hpMiddle",
-                  "HorizontalAnchorSelf" : "hpMiddle",
-                  "Name" : "ImageControl8",
-                  "VerticalAnchorParent" : "vpTop",
-                  "VerticalAnchorSelf" : "vpTop"
-                }
-              ]
-            },
-            {
-              "$$ClassName" : "TCastleLabel",
-              "Alignment" : "hpMiddle",
-              "FontScale" : 2.0000000000000000E+000,
-              "HorizontalAnchorParent" : "hpMiddle",
-              "HorizontalAnchorSelf" : "hpMiddle",
-              "Html" : true,
-              "LineSpacing" : 1.0000000000000000E+001,
-              "Name" : "LabelWeapon",
-              "Text" : [
-                "You're weak? pick a weapon before Fight",
-                "Shuriken(<font color=\"#0000FF\">+</font>) Kunai(<font color=\"#0000FF\">-</font>) Star(<font color=\"#0000FF\">*</font>), Enter Room,",
-                "You see Enemy formula and your weapon",
-                "Select underlined Sign or Digit to hit",
-                "Press go, New Formula makes Enemy ",
-                "weaker or stronger, and also levelup.",
-                "Towertop Bosses - only sign can be hit",
-                "Dragon can't be hit by weapon at all"
-              ],
-              "TranslationPersistent" : {
-                "$$ClassName" : "TCastleVector2Persistent",
-                "Y" : -1.3000000000000000E+002
-              },
-              "VerticalAnchorParent" : "vpTop",
-              "VerticalAnchorSelf" : "vpTop"
-            },
-            {
-              "$$ClassName" : "TCastleUserInterface",
-              "AutoSizeToChildren" : true,
-              "HorizontalAnchorParent" : "hpMiddle",
-              "HorizontalAnchorSelf" : "hpMiddle",
               "Name" : "Group1",
-              "TranslationPersistent" : {
-                "$$ClassName" : "TCastleVector2Persistent",
-                "Y" : -5.9176000976562500E+002
-              },
               "VerticalAnchorParent" : "vpTop",
               "VerticalAnchorSelf" : "vpTop",
               "$Children" : [
@@ -561,60 +507,154 @@
                       "$$ClassName" : "TCastleImageControl",
                       "Content" : {
                         "$$ClassName" : "TCastleImagePersistent",
-                        "Url" : "castle-data:/resources/tf-levels.png"
+                        "Url" : "castle-data:/resources/tf-weapons.png"
                       },
-                      "Height" : 1.5000000000000000E+002,
-                      "Name" : "ImageControl5",
-                      "Stretch" : true,
+                      "Name" : "ImageControl8",
+                      "VerticalAnchorParent" : "vpMiddle",
+                      "VerticalAnchorSelf" : "vpMiddle"
+                    },
+                    {
+                      "$$ClassName" : "TCastleViewport",
+                      "BackgroundColorPersistent" : {
+                        "$$ClassName" : "TCastleColorPersistent",
+                        "Blue" : 2.5000000000000000E-001,
+                        "Green" : 2.5000000000000000E-001,
+                        "Red" : 2.5000000000000000E-001
+                      },
+                      "Camera" : "Camera1",
+                      "Height" : 2.0000000000000000E+002,
+                      "Items" : {
+                        "$$ClassName" : "TCastleRootTransform",
+                        "PhysicsProperties" : {
+                          "$$ClassName" : "TPhysicsProperties",
+                          "LayerCollisions" : {
+                            "$$ClassName" : "TCastleLayerCollisions"
+                          },
+                          "LayerNames" : {
+                            "$$ClassName" : "TCastleLayerNames"
+                          }
+                        },
+                        "$Children" : [
+                          {
+                            "$$ClassName" : "TCastleCamera",
+                            "Name" : "Camera1",
+                            "Orthographic" : {
+                              "$$ClassName" : "TCastleOrthographic",
+                              "Height" : 1.0000000000000000E+003,
+                              "OriginPersistent" : {
+                                "$$ClassName" : "TCastleVector2Persistent",
+                                "X" : 5.0000000000000000E-001,
+                                "Y" : 5.0000000000000000E-001
+                              }
+                            },
+                            "Perspective" : {
+                              "$$ClassName" : "TCastlePerspective"
+                            },
+                            "ProjectionType" : "ptOrthographic",
+                            "RotationPersistent" : {
+                              "$$ClassName" : "TCastleVector4RotationPersistent",
+                              "Z" : 1.0000000000000000E+000
+                            }
+                          },
+                          {
+                            "$$ClassName" : "TCastleScene",
+                            "AutoAnimation" : "default",
+                            "ExposeTransforms" : [
+                            ],
+                            "Name" : "Scene1",
+                            "ProcessEvents" : true,
+                            "RenderOptions" : {
+                              "$$ClassName" : "TCastleScene.TSceneRenderOptions"
+                            },
+                            "ScalePersistent" : {
+                              "$$ClassName" : "TCastleVector3Persistent",
+                              "X" : 5.0000000000000000E+000,
+                              "Y" : 5.0000000000000000E+000,
+                              "Z" : 5.0000000000000000E+000
+                            },
+                            "Url" : "castle-data:/resources/tf-weapon-fight.castle-sprite-sheet"
+                          }
+                        ]
+                      },
+                      "Name" : "Viewport1",
+                      "TranslationPersistent" : {
+                        "$$ClassName" : "TCastleVector2Persistent",
+                        "X" : 6.2200000000000000E+002
+                      },
+                      "Transparent" : true,
                       "VerticalAnchorParent" : "vpMiddle",
                       "VerticalAnchorSelf" : "vpMiddle",
-                      "Width" : 1.5000000000000000E+002
-                    },
-                    {
-                      "$$ClassName" : "TCastleImageControl",
-                      "Content" : {
-                        "$$ClassName" : "TCastleImagePersistent",
-                        "Url" : "castle-data:/resources/tf-enter-room.png"
+                      "Width" : 2.5000000000000000E+002,
+                      "InternalDesignCamera" : {
+                        "$$ClassName" : "TCastleCamera",
+                        "Name" : "",
+                        "Orthographic" : {
+                          "$$ClassName" : "TCastleOrthographic",
+                          "Height" : 1.0493331298828125E+003,
+                          "OriginPersistent" : {
+                            "$$ClassName" : "TCastleVector2Persistent",
+                            "X" : 5.0000000000000000E-001,
+                            "Y" : 5.0000000000000000E-001
+                          }
+                        },
+                        "Perspective" : {
+                          "$$ClassName" : "TCastlePerspective"
+                        },
+                        "ProjectionType" : "ptOrthographic",
+                        "RotationPersistent" : {
+                          "$$ClassName" : "TCastleVector4RotationPersistent",
+                          "Z" : 1.0000000000000000E+000
+                        },
+                        "TranslationPersistent" : {
+                          "$$ClassName" : "TCastleVector3Persistent",
+                          "Z" : 6.0000000000000000E+002
+                        }
                       },
-                      "Name" : "ImageControl9",
-                      "TranslationPersistent" : {
-                        "$$ClassName" : "TCastleVector2Persistent",
-                        "X" : 1.7000000000000000E+002
+                      "InternalDesignNavigationType" : 2,
+                      "InternalDesignNavigations[dnFly]" : {
+                        "$$ClassName" : "TCastleWalkNavigationDesign",
+                        "Exists" : false,
+                        "Name" : ""
                       },
-                      "VerticalAnchorParent" : "vpMiddle",
-                      "VerticalAnchorSelf" : "vpMiddle"
-                    },
-                    {
-                      "$$ClassName" : "TCastleImageControl",
-                      "Content" : {
-                        "$$ClassName" : "TCastleImagePersistent",
-                        "Url" : "castle-data:/resources/tf-battle.png"
+                      "InternalDesignNavigations[dnExamine]" : {
+                        "$$ClassName" : "TCastleExamineNavigationDesign",
+                        "Exists" : false,
+                        "Name" : ""
                       },
-                      "Name" : "ImageControl7",
-                      "TranslationPersistent" : {
-                        "$$ClassName" : "TCastleVector2Persistent",
-                        "X" : 3.3900000000000000E+002
-                      },
-                      "VerticalAnchorParent" : "vpMiddle",
-                      "VerticalAnchorSelf" : "vpMiddle"
-                    },
-                    {
-                      "$$ClassName" : "TCastleImageControl",
-                      "Content" : {
-                        "$$ClassName" : "TCastleImagePersistent",
-                        "Url" : "castle-data:/resources/tf-after-battle.png"
-                      },
-                      "Name" : "ImageControl6",
-                      "TranslationPersistent" : {
-                        "$$ClassName" : "TCastleVector2Persistent",
-                        "X" : 5.7100000000000000E+002
-                      },
-                      "VerticalAnchorParent" : "vpMiddle",
-                      "VerticalAnchorSelf" : "vpMiddle"
+                      "InternalDesignNavigations[dn2D]" : {
+                        "$$ClassName" : "TCastle2DNavigationDesign",
+                        "Name" : ""
+                      }
                     }
                   ]
                 }
               ]
+            },
+            {
+              "$$ClassName" : "TCastleLabel",
+              "Alignment" : "hpMiddle",
+              "FontScale" : 1.7999999523162842E+000,
+              "HorizontalAnchorParent" : "hpMiddle",
+              "HorizontalAnchorSelf" : "hpMiddle",
+              "Html" : true,
+              "LineSpacing" : 1.0000000000000000E+001,
+              "Name" : "LabelWeapon",
+              "Text" : [
+                "You're weak? pick a weapon before Fight",
+                "Shuriken(<font color=\"#0000FF\">+</font>) Kunai(<font color=\"#0000FF\">-</font>) Star(<font color=\"#0000FF\">*</font>), Enter Room,",
+                "You see Enemy formula and your weapon",
+                "Select underlined Sign or Digit to set <font color=\"#0000FF\">sign</font>",
+                "Press go, New Formula makes Enemy ",
+                "weaker or stronger, and also levelup.",
+                "Towertop Bosses - only sign can be hit",
+                "Dragon can't be hit by weapon at all"
+              ],
+              "TranslationPersistent" : {
+                "$$ClassName" : "TCastleVector2Persistent",
+                "Y" : -2.0000000000000000E+002
+              },
+              "VerticalAnchorParent" : "vpTop",
+              "VerticalAnchorSelf" : "vpTop"
             }
           ]
         },
@@ -631,7 +671,7 @@
             {
               "$$ClassName" : "TCastleLabel",
               "Alignment" : "hpMiddle",
-              "FontScale" : 2.0000000000000000E+000,
+              "FontScale" : 1.7999999523162842E+000,
               "HorizontalAnchorParent" : "hpMiddle",
               "HorizontalAnchorSelf" : "hpMiddle",
               "LineSpacing" : 2.0000000000000000E+001,
@@ -752,7 +792,7 @@
           "Toggle" : true,
           "TranslationPersistent" : {
             "$$ClassName" : "TCastleVector2Persistent",
-            "Y" : -1.0215000152587891E+002
+            "Y" : -1.0214999389648438E+002
           },
           "VerticalAnchorParent" : "vpTop",
           "VerticalAnchorSelf" : "vpTop"
@@ -785,7 +825,7 @@
           "Toggle" : true,
           "TranslationPersistent" : {
             "$$ClassName" : "TCastleVector2Persistent",
-            "Y" : -2.0430000305175781E+002
+            "Y" : -2.0429998779296875E+002
           },
           "VerticalAnchorParent" : "vpTop",
           "VerticalAnchorSelf" : "vpTop"
@@ -818,7 +858,7 @@
           "Toggle" : true,
           "TranslationPersistent" : {
             "$$ClassName" : "TCastleVector2Persistent",
-            "Y" : -3.0645001220703125E+002
+            "Y" : -3.0644998168945312E+002
           },
           "VerticalAnchorParent" : "vpTop",
           "VerticalAnchorSelf" : "vpTop"
@@ -851,7 +891,7 @@
           "Toggle" : true,
           "TranslationPersistent" : {
             "$$ClassName" : "TCastleVector2Persistent",
-            "Y" : -4.0860000610351562E+002
+            "Y" : -4.0859997558593750E+002
           },
           "VerticalAnchorParent" : "vpTop",
           "VerticalAnchorSelf" : "vpTop"
