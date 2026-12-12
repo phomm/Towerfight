@@ -55,11 +55,11 @@ const
       Value: 5; Chance: 5; Group: ggWeapon; Sub: sgKunai),
     (Name: 'Ninja|Stars'; Description: '+5 extra|stars'; ImageId: 'WeaponMultiply'; 
       Value: 5; Chance: 5; Group: ggWeapon; Sub: sgStar),
-    (Name: 'Banish'; Description: 'Kill 1|usual enemy|regardless|of his power'; 
+    (Name: 'Banish'; Description: 'Kill 1|deadly enemy|and survive|if mistaken|(weaponless)';
       ImageId: 'WeaponPlus'; Value: 1; Chance: 1; Group: ggKill; Sub: sgBanish),
     (Name: 'Sensei'; Description: 'Gain 5%|extra level|from enemies'; 
       ImageId: 'WeaponPlus'; Value: 5; Chance: 5; Group: ggExp; Sub: sgNone),
-    (Name: 'Shinobi'; Description: '1 time|sneak into|deadly enemy|chamber and|not be seen';
+    (Name: 'Shinobi'; Description: 'skip 1|deadly fight|but reveal|the formula';
       ImageId: 'WeaponPlus'; Value: 1; Chance: 1; Group: ggExtra; Sub: sgShinobi),
     (Name: 'Lucky'; Description: 'Reroll|all these|bonuses'; ImageId: 'WeaponPlus'; 
       Value: 1; Chance: 1; Group: ggExtra; Sub: sgLucky),
@@ -74,6 +74,7 @@ function HasBonus(ASub: NSubGroup; out ABonus: RBonus; AGroup: NGroup = ggNone):
 function WeaponBonus(AWeapon: NSubGroup): Integer;
 function IsEternal(): Boolean;
 function IsShinobi(): Boolean;
+function IsBanish(): Boolean;
 
 implementation
 
@@ -81,7 +82,7 @@ uses
 // System
   SysUtils, 
 // Castle
-  CastleUtils, castlelog, 
+  CastleUtils, 
 // Own
   Common, imagescomponent;
 
@@ -122,6 +123,13 @@ var
   LBonus: RBonus;
 begin
   Result := HasBonus(sgShinobi, LBonus);
+end;
+
+function IsBanish(): Boolean;
+var
+  LBonus: RBonus;
+begin
+  Result := HasBonus(sgBanish, LBonus);
 end;
 
 procedure ApplyBonus(AValue: Integer);

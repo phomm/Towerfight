@@ -480,6 +480,7 @@ begin
   ARoom.SetEnemy(LActor);
   if IsShinobi and not Map.HeroRoom.CanWinFight() then
   begin
+    WeaponClick(hwNo); 
     ClearBonuses();
     Exit;
   end;

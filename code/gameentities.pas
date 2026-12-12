@@ -220,16 +220,18 @@ begin
   if not HasEnemy() then
     Exit(True);
   LIsMiniBoss := FActors[0] is TMiniBoss;
-  Result := CanWinFight();
+  LHeroArmed := TMap.Map.Hero.Weapon <> hwNo;
+  Result := CanWinFight() or (IsBanish and not LHeroArmed);
   if Result then
   begin
+    if not CanWinFight() and IsBanish then 
+      ClearBonuses();
     //WritelnLog(Format('Hero level %d defeated enemy level %d in tower %d stock %d', 
     //  [TMap.Map.Hero.Level, FActors[0].Level, TMap.Map.HeroTowerIndex, TMap.Map.HeroStockIndex]));
     ALevelUp := LevelUp(FActors[0].Level div Max(1, TMap.Map.HeroTowerIndex * 2));
     TMap.Map.Hero.Level := TMap.Map.Hero.Level + ALevelUp;
     LLootChanceModifier := IIF(FActors[0] is TBoss, 0, IIF(LIsMiniBoss, 100, 1));
     FActors.Delete(0);
-    LHeroArmed := TMap.Map.Hero.Weapon <> hwNo;
     // 25% chance to spawn random weapon loot if not armed, 50% to spawn same weapon if armed
     if (Random(100) < (25 + 25 * Ord(LHeroArmed)) * LLootChanceModifier) and not IsSchool() then
     begin    
