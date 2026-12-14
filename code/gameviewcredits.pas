@@ -13,16 +13,17 @@ uses
 type
   TViewCredits = class(TCastleView)
   published
-    ButtonMenu, ButtonSchool, ButtonCredits, ButtonRules, ButtonKeys, ButtonWeapon, ButtonExtra,
+    //ButtonSchool, 
+    ButtonMenu, ButtonCredits, ButtonRules, ButtonKeys, ButtonWeapon, ButtonExtra, ButtonBonus,
       ButtonCastle, ButtonAuthor, ButtonItch, ButtonDiscord, ButtonWeb: TCastleButton;
-    GroupCredits, GroupRules, GroupKeys, GroupWeapon, GroupExtra: TCastleUserInterface;
+    GroupCredits, GroupRules, GroupKeys, GroupWeapon, GroupExtra, GroupBonus: TCastleUserInterface;
   public
     constructor Create(AOwner: TComponent); override;
     procedure Start; override;
     function Press(const Event: TInputPressRelease): Boolean; override;
   private
     procedure ButtonMenuClick(Sender: TObject);
-    procedure ButtonSchoolClick(Sender: TObject);
+    //procedure ButtonSchoolClick(Sender: TObject);
     procedure ButtonPanelClick(Sender: TObject);
     procedure ButtonCastleClick(Sender: TObject);
     procedure ButtonAuthorClick(Sender: TObject);
@@ -55,12 +56,13 @@ procedure TViewCredits.Start;
 begin
   inherited;
   ButtonMenu.OnClick := ButtonMenuClick;
-  ButtonSchool.OnClick := ButtonSchoolClick;
+  //ButtonSchool.OnClick := ButtonSchoolClick;
   ButtonCredits.OnClick := ButtonPanelClick;
   ButtonRules.OnClick := ButtonPanelClick;
   ButtonKeys.OnClick := ButtonPanelClick;
   ButtonWeapon.OnClick := ButtonPanelClick;
   ButtonExtra.OnClick := ButtonPanelClick;
+  ButtonBonus.OnClick := ButtonPanelClick;
   ButtonCastle.OnClick := ButtonCastleClick;
   ButtonAuthor.OnClick := ButtonAuthorClick;
   ButtonItch.OnClick := ButtonItchClick;
@@ -94,11 +96,13 @@ begin
   Container.View := ViewMain;
 end;
 
+{
 procedure TViewCredits.ButtonSchoolClick(Sender: TObject);
 begin
   SetIsSchool(True);
   Container.View := ViewGame;
 end;
+}
 
 procedure TViewCredits.ButtonCastleClick(Sender: TObject);
 begin
@@ -137,6 +141,8 @@ begin
   ButtonWeapon.Pressed := Sender = ButtonWeapon;
   GroupExtra.Exists := Sender = ButtonExtra;
   ButtonExtra.Pressed := Sender = ButtonExtra;
+  ButtonBonus.Pressed := Sender = ButtonBonus;
+  GroupBonus.Exists := Sender = ButtonBonus;
 end;
 
 end.
