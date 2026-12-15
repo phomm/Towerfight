@@ -551,7 +551,7 @@ end;
 
 function TBoss.GetVisualHasSecret(): Boolean;
 begin
-  Result := not FRevealed and Visual.Contains('?');
+  Result := True;
 end;
 
 constructor TBoss.Create(AOwner: TComponent; ATower, AStock: Integer);
@@ -571,7 +571,7 @@ begin
   else
   begin
     LAntiDifficulty := Ord(High(NDifficulty)) - Ord(Difficulty());
-    FLevel := 4 + Random(4) + Random(4) + Random(4 + LAntiDifficulty);
+    FLevel := 8 + Random(4 + LAntiDifficulty);
     FWeapons[hwPlus] := Ord(not IsEternal) * (2 + Random(2 + LAntiDifficulty div 2) + WeaponBonus(sgShuriken));
     FWeapons[hwMinus] := Ord(not IsEternal) * (1 + Random(2 + LAntiDifficulty div 2) + WeaponBonus(sgKunai));
     FWeapons[hwMultiply] := Ord(not IsEternal) * (1 + Random(2 + LAntiDifficulty div 2) + WeaponBonus(sgStar));

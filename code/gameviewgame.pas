@@ -275,7 +275,7 @@ begin
       SwitchHeroWeaponImage();
     end;
     FWeapons[i].Pressed := LIsWeapon or (i = Ord(hwNo));
-    FWeapons[i].Border.AllSides := IIF(LIsWeapon or (i = Ord(hwNo)), 4, 0);
+    FWeapons[i].BorderColor := ColorOpacity(Black, Ord(LIsWeapon or (i = Ord(hwNo))));
     if i <> Ord(hwNo) then
     begin
       FWeapons[i].Enabled := Map.Hero.Weapons[NHeroWeapon(i)] > 0;
@@ -502,7 +502,8 @@ begin
   FSkip := True;
   TimerBlood.Exists := True;
   FRoomFight := ARoom;
-  TextLevelUp.Caption := '+' + LLevelUp.ToString();
+  // storing it first, as TextLevelUp could be still animated
+  FRoomFight.ImageLeft.Tag := LLevelUp;
   WeaponClick(hwNo);
 end;
 
@@ -541,6 +542,7 @@ procedure TViewGame.RunLevelUpAnim();
 begin
   ViewportLevelUp.Translation := FRoomFight.LocalToContainerPosition(FRoomFight.Size * Vector2(0.25, -1), False);
   TextLevelUp.Translation := Vector3(0, 0, 0);
+  TextLevelUp.Caption := '+' + FRoomFight.ImageLeft.Tag.ToString();
   FLevelupMoveBehavior.SpeedX := 400 * (Random(4) - 2);
   FLevelupMoveBehavior.SpeedY := 900;
   FLevelupMoveBehavior.Attenuation := 0.95;
