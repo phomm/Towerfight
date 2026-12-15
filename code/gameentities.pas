@@ -38,6 +38,7 @@ type
     FWeapon: NHeroWeapon;
     procedure Die();
     function GetWeapon(AIndex: NHeroWeapon): Byte;
+  protected
     function GetVisual(): string; override;
   public
     constructor Create(AOwner: TComponent); override;
@@ -230,7 +231,7 @@ begin
     //  [TMap.Map.Hero.Level, FActors[0].Level, TMap.Map.HeroTowerIndex, TMap.Map.HeroStockIndex]));
     ALevelUp := LevelUp(FActors[0].Level div Max(1, TMap.Map.HeroTowerIndex * 2));
     TMap.Map.Hero.Level := TMap.Map.Hero.Level + ALevelUp;
-    LLootChanceModifier := IIF(FActors[0] is TBoss, 0, IIF(LIsMiniBoss, 100, 1));
+    LLootChanceModifier := IIF(IsEternal or (FActors[0] is TBoss), 0, IIF(LIsMiniBoss, 100, 1));
     FActors.Delete(0);
     // 25% chance to spawn random weapon loot if not armed, 50% to spawn same weapon if armed
     if (Random(100) < (25 + 25 * Ord(LHeroArmed)) * LLootChanceModifier) and not IsSchool() then

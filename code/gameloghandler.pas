@@ -53,8 +53,6 @@ procedure WriteAnalyticsLog(const AMessage: string);
 implementation
 
 uses 
-// System
-  fpjson,
 // Castle
   CastleUtils, CastleStringUtils,
 // Own

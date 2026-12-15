@@ -44,7 +44,7 @@ implementation
 
 uses 
 // System
-  SysUtils, fpjson,
+  SysUtils,
 // Castle  
   castlewindow, castlelog,
 // Own

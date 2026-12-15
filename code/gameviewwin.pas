@@ -41,11 +41,12 @@ implementation
 
 uses
 // System
-  SysUtils, fpjson,
+  SysUtils, 
 // Castle
   CastleSoundEngine, castlelog,
 // Own
-  gameviewmain, audiocomponent, gameoptions, gameviewleaders, gameviewcredits, castleRest, gameentities, models, Common;
+  audiocomponent, gameoptions, castleRest, gameentities, models, Common, bonuscomponent,
+  gameviewmain, gameviewleaders, gameviewcredits;
 
 constructor TViewWin.Create(AOwner: TComponent);
 begin
@@ -63,6 +64,7 @@ begin
   SoundEngine.LoopingChannel[0].Sound := Audio.RandomWinTheme;
   SoundEngine.LoopingChannel[0].Sound.Volume := 5 * MusicLevel() / 100;
   ImageControl1.Exists := not IsSchool();
+  ClearBonuses();
 end;
 
 procedure TViewWin.Resume;

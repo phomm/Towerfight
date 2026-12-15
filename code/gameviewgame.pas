@@ -27,10 +27,11 @@ type
     TimerBlood, TimerGame, TimerHint, TimerLesson: TCastleTimer;
     TextLevelUp: TCastleText;
     SoundTimer: TCastleSound;
-    function GetMap(): TMap;
-    property Map: TMap read GetMap;
   protected
     function GetWeapon(AIndex: NHeroWeapon): TCastleButton;
+    function GetMap(): TMap;
+    property Map: TMap read GetMap;
+    property WeaponButton[AIndex: NHeroWeapon]: TCastleButton read GetWeapon;
   public
     constructor Create(AOwner: TComponent); override;
     procedure Start(); override;
@@ -41,7 +42,6 @@ type
     function Press(const Event: TInputPressRelease): Boolean; override;
     procedure RoomFight(ARoom: TRoomComponent);
     procedure RunFight(ASender: TObject);
-    property WeaponButton[AIndex: NHeroWeapon]: TCastleButton read GetWeapon;
   private
     FPreviousRoom: TRoomComponent;
     FWeapons: array[0..3] of TCastleButton;
@@ -242,7 +242,7 @@ begin
   FPlayingSound.Loop := True;
 
   FPause := True;
-  FGameTicks := GameSeconds[Difficulty()];
+  FGameTicks := IIF(TimerGame.Exists, GameSeconds[Difficulty()], 0);
   VisualizeTime();
   SetupTowers();
   UpdateRooms();
@@ -502,7 +502,7 @@ begin
   FSkip := True;
   TimerBlood.Exists := True;
   FRoomFight := ARoom;
-  FRoomFight.ImageLeft.Tag := LLevelUp;
+  TextLevelUp.Caption := '+' + LLevelUp.ToString();
   WeaponClick(hwNo);
 end;
 
@@ -541,7 +541,6 @@ procedure TViewGame.RunLevelUpAnim();
 begin
   ViewportLevelUp.Translation := FRoomFight.LocalToContainerPosition(FRoomFight.Size * Vector2(0.25, -1), False);
   TextLevelUp.Translation := Vector3(0, 0, 0);
-  TextLevelUp.Caption := '+' + FRoomFight.ImageLeft.Tag.ToString();
   FLevelupMoveBehavior.SpeedX := 400 * (Random(4) - 2);
   FLevelupMoveBehavior.SpeedY := 900;
   FLevelupMoveBehavior.Attenuation := 0.95;
