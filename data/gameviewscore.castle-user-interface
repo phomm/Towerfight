@@ -1,6 +1,6 @@
 {
   "$$ClassName" : "TCastleUserInterface",
-  "FullSize" : true,
+  "AutoSizeToChildren" : true,
   "Name" : "RootGroup",
   "$NonVisualComponents" : [
     {
@@ -51,9 +51,9 @@
             "$$ClassName" : "TCastleText",
             "ColorPersistent" : {
               "$$ClassName" : "TCastleColorPersistent",
-              "Blue" : 0.0000000000000000E+000,
+              "Blue" : 4.6666666865348816E-001,
               "Green" : 0.0000000000000000E+000,
-              "Red" : 0.0000000000000000E+000
+              "Red" : 4.7058824449777603E-002
             },
             "Name" : "TextScore",
             "RenderOptions" : {

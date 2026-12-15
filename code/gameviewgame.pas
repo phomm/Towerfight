@@ -616,7 +616,9 @@ begin
     //WriteLnLog(Format('T%d S%d L%d L%d', [Map.HeroTowerIndex, Map.HeroStockIndex, Map.LastTower, Map.LastStock]));
     if Map.IsFinalRoom(Map.HeroTowerIndex + 1, Map.HeroStockIndex + 1) then
     begin
-      WriteAnalyticsLog('Hero won, level ' + Map.Hero.Level.ToString);
+      ViewWin.Score := Map.Score(IIF(UseTimer and not IsEternal, FGameTicks, 0));
+      WriteAnalyticsLog(Format('Hero won, level %d %s', [Map.Hero.Level, 
+        IIF(Map.Hero.Level = ViewWin.Score, '', ' final score ' + ViewWin.Score.ToString)]));
       if IsSchool() then
         Container.View := ViewWin
       else
@@ -655,9 +657,8 @@ const
 begin
   FPlayingSound.Stop();
   TimerGame.IntervalSeconds := SpeedupInterval; // speedup countdown if present
-  ViewWin.Score := Map.Score(IIF(UseTimer and not IsEternal, FGameTicks, 0));
   ViewScore.Show(1 + FGameTicks * SpeedupInterval, FRoomFight.LocalToContainerPosition(
-    FRoomFight.Size * Vector2(-1, -1), False));
+    FRoomFight.Size * Vector2(-1, -1), False), GroupTowers.RenderRect.Center / 2);
 end;
 
 procedure TViewGame.TimerGameTick(ASender: TObject);

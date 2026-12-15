@@ -20,19 +20,22 @@ type
     TimerClose: TCastleTimer;
     SoundScore: TCastleSound;
     TextScore: TCastleText;
-    ViewportScore: TCastleViewport;
+    ViewportScore: TCastleViewport;  
+  private const SecondsToCenter = 1.0;
   private
     FCounter: Integer;
-    FTimeout: Single;
-    FPosition: TVector2;
+    FTimeout, FSeconds: Single;
+    FPosition, FOrigin: TVector2;
     FPlayingSound: TCastlePlayingSound;
     FScalingBehavior: TScalingBehavior;
     procedure TimerCloseTick(Sender: TObject);
     function GetIsShown(): Boolean;
+    procedure PrintScore();
   public
     constructor Create(AOwner: TComponent); override;
     procedure Start; override;
-    procedure Show(AAnimTime: Single; const APosition: TVector2);
+    procedure Update(const SecondsPassed: Single; var HandleInput: boolean); override;
+    procedure Show(AAnimTime: Single; const AOrigin, APosition: TVector2);
     procedure UpdateScore();
     procedure StopScaling(AllowSoundStop: Boolean = True);
     property IsShown: Boolean read GetIsShown;
@@ -65,34 +68,40 @@ begin
   InterceptInput := True;
   TimerClose.OnTimer := TimerCloseTick;
   TimerClose.IntervalSeconds := FTimeout;
-  ViewportScore.Translation := FPosition;
+  ViewportScore.Translation := FOrigin;
 
   FPlayingSound := TCastlePlayingSound.Create(Self);
   FPlayingSound.Sound := SoundScore;
   FPlayingSound.Loop := True;
   FPlayingSound.Pitch := 10;
-  if ViewWin.Score <> TMap.Map.Hero.Level then
-    SoundEngine.Play(FPlayingSound);
-  
+
   LTextColor := TextScore.Color;
   TextScore.CustomFont := Container.DefaultFont as TCastleFont;
   TextScore.Color := LTextColor;
-  FScalingBehavior.ScaleAdd := Vector3(30, 30, 30);
+  FScalingBehavior.ScaleAdd := Vector3(50, 50, 50);
   TextScore.AddBehavior(FScalingBehavior);
-  UpdateScore();
+  TimerClose.Exists := False;
+  PrintScore();
 end;
 
-procedure TViewScore.Show(AAnimTime: Single; const APosition: TVector2);
+procedure TViewScore.Show(AAnimTime: Single; const AOrigin, APosition: TVector2);
 begin
   FTimeout := AAnimTime;
+  FOrigin := AOrigin;
   FPosition := APosition;
   FCounter := 0;
+  FSeconds := 0;
   Container.PushView(Self);
+end;
+
+procedure TViewScore.PrintScore();
+begin
+  TextScore.Caption := Format('Score: %d', [TMap.Map.Hero.Level]);
 end;
 
 procedure TViewScore.UpdateScore();
 begin
-  TextScore.Caption := Format('Score: %d', [TMap.Map.Hero.Level]);
+  PrintScore();
   TMap.Map.Hero.Level := TMap.Map.Hero.Level + 1;
   Inc(FCounter);
   if FCounter >= 150 then
@@ -114,6 +123,29 @@ end;
 function TViewScore.GetIsShown(): Boolean;
 begin
   Result := Container.CurrentFrontView = Self;
+end;
+
+procedure TViewScore.Update(const SecondsPassed: Single; var HandleInput: boolean);
+var
+  LFactor: Single;
+begin
+  inherited;
+  if TimerClose.Exists then
+    Exit;
+
+  FSeconds := FSeconds + SecondsPassed;
+  if FSeconds >= SecondsToCenter then
+  begin
+    TimerClose.Exists := True;
+    if ViewWin.Score <> TMap.Map.Hero.Level then
+      SoundEngine.Play(FPlayingSound);
+  end
+  else
+  begin
+    LFactor := FSeconds / SecondsToCenter;
+    ViewportScore.Translation := Lerp(LFactor, FOrigin, FPosition);
+    ViewportScore.Translation := ViewportScore.Translation - Vector2(0, Sin(LFactor * Pi) * 200);
+  end;
 end;
 
 end.
