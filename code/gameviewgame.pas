@@ -11,7 +11,7 @@ uses
   CastleVectors, CastleUIControls, CastleControls, CastleKeysMouse, CastleComponentSerialize, 
   CastleScene, CastleScenecore, castleviewport, x3dnodes, castlesoundengine,
 // Own
-  gameentities, roomcomponent, gameoptions;
+  gameentities, roomcomponent, gameoptions, Behaviors;
 
 type
   TViewGame = class(TCastleView)
@@ -27,10 +27,11 @@ type
     TimerBlood, TimerGame, TimerHint, TimerLesson: TCastleTimer;
     TextLevelUp: TCastleText;
     SoundTimer: TCastleSound;
-    function GetMap(): TMap;
-    property Map: TMap read GetMap;
   protected
     function GetWeapon(AIndex: NHeroWeapon): TCastleButton;
+    function GetMap(): TMap;
+    property Map: TMap read GetMap;
+    property WeaponButton[AIndex: NHeroWeapon]: TCastleButton read GetWeapon;
   public
     constructor Create(AOwner: TComponent); override;
     procedure Start(); override;
@@ -41,7 +42,6 @@ type
     function Press(const Event: TInputPressRelease): Boolean; override;
     procedure RoomFight(ARoom: TRoomComponent);
     procedure RunFight(ASender: TObject);
-    property WeaponButton[AIndex: NHeroWeapon]: TCastleButton read GetWeapon;
   private
     FPreviousRoom: TRoomComponent;
     FWeapons: array[0..3] of TCastleButton;
@@ -50,7 +50,9 @@ type
     FPosFrom, FPosTo: TVector2;
     FAnimateWeaponTicks, FGameTicks: Integer;
     FRoomFight: TRoomComponent;
-    LPlayingSound: TCastlePlayingSound;
+    FPlayingSound: TCastlePlayingSound;
+    FLevelupMoveBehavior: TMoveUpBehavior;
+    FLevelUpLifetimeBehavior: TLifeTimeBehavior;
     FLesson: Integer;
     Lessons: array[1..2, 1..5] of record L: string; Done: Boolean; end;
     procedure ButtonDefeatClick(Sender: TObject);
@@ -94,7 +96,7 @@ uses
 // Castle  
   CastleLog, castlefonts, castleColors,
 // Own
-  Common, imagescomponent, AudioComponent, Behaviors, gameloghandler,
+  Common, imagescomponent, AudioComponent, bonuscomponent, gameloghandler, 
   GameViewDefeat, gameviewmain, gameviewwin, gameviewformula, 
   gameviewdialog, gameviewcredits, gameviewbanzai, gameviewscore;
 
@@ -138,8 +140,6 @@ end;
 
 procedure TViewGame.Start();
 var 
-  LMoveBehavior: TMoveUpBehavior;
-  LLifetimeBehavior: TLifeTimeBehavior;
   LTextColor: TCastleColor;
   procedure SetupTowers();
   var
@@ -197,14 +197,10 @@ var
         if Assigned(LLessonLabel) then
           Lessons[LTowerIndex, LStockindex].L := LLessonLabel.Text.Text;
       end;
-    LCycleBehavior := TMoveCycleBehavior(SceneLessonArrow.FindBehavior(TMoveCycleBehavior));
-    if not Assigned(LCycleBehavior) then
-    begin
-      LCycleBehavior := TMoveCycleBehavior.Create(SceneLessonArrow);
-      LCycleBehavior.AmplitudeY := 40;
-      LCycleBehavior.SpeedY:= 10;
-      SceneLessonArrow.AddBehavior(LCycleBehavior);
-    end;
+    LCycleBehavior := TMoveCycleBehavior.Create(SceneLessonArrow);
+    LCycleBehavior.AmplitudeY := 40;
+    LCycleBehavior.SpeedY:= 10;
+    SceneLessonArrow.AddBehavior(LCycleBehavior);
     FLesson := 1;
     for LIndex := Low(LessonOrder) to High(LessonOrder) do
       Lessons[LessonOrder[LIndex].T, LessonOrder[LIndex].S].Done := False;
@@ -231,24 +227,22 @@ begin
   TimerBlood.OnTimer := TimerBloodTick;
   TimerHint.OnTimer := TimerHintTick;
   TimerGame.OnTimer := TimerGameTick;
-  TimerGame.Exists := UseTimer() and not IsSchool();
+  TimerGame.Exists := UseTimer() and not IsSchool() and not IsEternal;
   
-  LMoveBehavior := TMoveUpBehavior.Create(ViewportLevelUp);
-  LMoveBehavior.SpeedX := 200;
-  LMoveBehavior.SpeedY := 500;
-  LLifetimeBehavior := TLifeTimeBehavior.Create(ViewportLevelUp);
-  TextLevelUp.AddBehavior(LMoveBehavior);
-  TextLevelUp.AddBehavior(LLifetimeBehavior);
+  FLevelupMoveBehavior := TMoveUpBehavior.Create(ViewportLevelUp);
+  FLevelUpLifetimeBehavior := TLifeTimeBehavior.Create(ViewportLevelUp);
+  TextLevelUp.AddBehavior(FLevelupMoveBehavior);
+  TextLevelUp.AddBehavior(FLevelUpLifetimeBehavior);
   TextLevelUp.Exists := False;
   LTextColor := TextLevelUp.Color;
   TextLevelUp.CustomFont := Container.DefaultFont as TCastleFont;
   TextLevelUp.Color := LTextColor;
-  LPlayingSound := TCastlePlayingSound.Create(Self);
-  LPlayingSound.Sound := SoundTimer;
-  LPlayingSound.Loop := True;
+  FPlayingSound := TCastlePlayingSound.Create(Self);
+  FPlayingSound.Sound := SoundTimer;
+  FPlayingSound.Loop := True;
 
   FPause := True;
-  FGameTicks := GameSeconds[Difficulty()];
+  FGameTicks := IIF(TimerGame.Exists, GameSeconds[Difficulty()], 0);
   VisualizeTime();
   SetupTowers();
   UpdateRooms();
@@ -281,7 +275,7 @@ begin
       SwitchHeroWeaponImage();
     end;
     FWeapons[i].Pressed := LIsWeapon or (i = Ord(hwNo));
-    FWeapons[i].Border.AllSides := IIF(LIsWeapon or (i = Ord(hwNo)), 4, 0);
+    FWeapons[i].BorderColor := ColorOpacity(Black, Ord(LIsWeapon or (i = Ord(hwNo))));
     if i <> Ord(hwNo) then
     begin
       FWeapons[i].Enabled := Map.Hero.Weapons[NHeroWeapon(i)] > 0;
@@ -484,6 +478,12 @@ begin
   LActor := LRoom.Actors[0];
   LActor.Reveal();
   ARoom.SetEnemy(LActor);
+  if IsShinobi and not Map.HeroRoom.CanWinFight() then
+  begin
+    WeaponClick(hwNo); 
+    ClearBonuses();
+    Exit;
+  end;
   if Map.HeroRoom.Fight({out} LLevelUp) then
   begin
     SoundEngine.Play(Audio.RandomFightSound);
@@ -502,6 +502,7 @@ begin
   FSkip := True;
   TimerBlood.Exists := True;
   FRoomFight := ARoom;
+  // storing it first, as TextLevelUp could be still animated
   FRoomFight.ImageLeft.Tag := LLevelUp;
   WeaponClick(hwNo);
 end;
@@ -542,7 +543,15 @@ begin
   ViewportLevelUp.Translation := FRoomFight.LocalToContainerPosition(FRoomFight.Size * Vector2(0.25, -1), False);
   TextLevelUp.Translation := Vector3(0, 0, 0);
   TextLevelUp.Caption := '+' + FRoomFight.ImageLeft.Tag.ToString();
-  (TextLevelUp.FindBehavior(TLifeTimeBehavior) as TLifeTimeBehavior).Reset();
+  FLevelupMoveBehavior.SpeedX := 400 * (Random(4) - 2);
+  FLevelupMoveBehavior.SpeedY := 900;
+  FLevelupMoveBehavior.Attenuation := 0.95;
+  if (FLevelupMoveBehavior.SpeedX = 0) and (FLevelupMoveBehavior.SpeedY = 0) then
+  begin
+    FLevelupMoveBehavior.SpeedX := 400;
+    FLevelupMoveBehavior.SpeedY := 900;
+  end;
+  FLevelUpLifetimeBehavior.Reset();
   TextLevelUp.Exists := True;
 end;
 
@@ -609,7 +618,9 @@ begin
     //WriteLnLog(Format('T%d S%d L%d L%d', [Map.HeroTowerIndex, Map.HeroStockIndex, Map.LastTower, Map.LastStock]));
     if Map.IsFinalRoom(Map.HeroTowerIndex + 1, Map.HeroStockIndex + 1) then
     begin
-      WriteAnalyticsLog('Hero won, level ' + Map.Hero.Level.ToString);
+      ViewWin.Score := Map.Score(IIF(UseTimer and not IsEternal, FGameTicks, 0));
+      WriteAnalyticsLog(Format('Hero won, level %d %s', [Map.Hero.Level, 
+        IIF(Map.Hero.Level = ViewWin.Score, '', ' final score ' + ViewWin.Score.ToString)]));
       if IsSchool() then
         Container.View := ViewWin
       else
@@ -646,11 +657,10 @@ procedure TViewGame.RunScoreAnim();
 const 
   SpeedupInterval = 0.01;
 begin
-  LPlayingSound.Stop();
+  FPlayingSound.Stop();
   TimerGame.IntervalSeconds := SpeedupInterval; // speedup countdown if present
-  ViewWin.Score := Map.Score(IIF(UseTimer, FGameTicks, 0));
   ViewScore.Show(1 + FGameTicks * SpeedupInterval, FRoomFight.LocalToContainerPosition(
-    FRoomFight.Size * Vector2(-1, -1), False));
+    FRoomFight.Size * Vector2(-1, -1), False), GroupTowers.RenderRect.Center / 2);
 end;
 
 procedure TViewGame.TimerGameTick(ASender: TObject);
@@ -661,7 +671,7 @@ begin
   if (FGameTicks = DangerSeconds) and not ViewScore.IsShown then
   begin
     ButtonGameTime.CustomTextColor := Red;
-    SoundEngine.Play(LPlayingSound);
+    SoundEngine.Play(FPlayingSound);
   end;
   if FGameTicks >= 0 then
     VisualizeTime();
@@ -680,7 +690,7 @@ end;
 
 procedure TViewGame.VisualizeTime();
 begin
-  if UseTimer() and not IsSchool() then
+  if UseTimer() and not IsSchool() and not IsEternal then
     ButtonGameTime.Caption := Format('%.2d:%.2d', [FGameTicks div 60, FGameTicks mod 60])
   else
     ButtonGameTime.Caption := '';

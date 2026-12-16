@@ -38,6 +38,8 @@ type
     FWeapon: NHeroWeapon;
     procedure Die();
     function GetWeapon(AIndex: NHeroWeapon): Byte;
+  protected
+    function GetVisual(): string; override;
   public
     constructor Create(AOwner: TComponent); override;
     property Dead: Boolean read FDead;
@@ -97,6 +99,7 @@ type
     property Actors: TObjectList<TActor> read FActors;
     function HasEnemy(): Boolean;
     function PickWeapon(): NHeroWeapon;
+    function CanWinFight(): Boolean;
   end;
 
   TTower = class(TComponent)
@@ -156,7 +159,7 @@ uses
 // Castle  
   castlelog,
 // Own  
-  Common, gameviewgame, imagescomponent;
+  Common, gameviewgame, imagescomponent, bonuscomponent;
 
 const
   SchoolLevel = 8;
@@ -198,25 +201,38 @@ begin
   inherited Destroy();
 end;
 
+function TRoom.CanWinFight(): Boolean;
+begin
+  Result := IIF(IsEternal, True, TMap.Map.Hero.Level >= FActors[0].Level);
+end;
+
 function TRoom.Fight(out ALevelUp: Integer): Boolean;
 var
   LHeroArmed: Boolean;
   LLootWeapon, LLootChanceModifier: Integer;
   LIsMiniBoss: Boolean;
+  function LevelUp(AValue: Integer): Integer;
+  var
+    LBonus: RBonus;
+  begin
+    Result := IfThen(HasBonus(sgNone, LBonus, ggExp), Ceil(AValue * (1 + LBonus.Value / 100)), AValue);
+  end;
 begin
   if not HasEnemy() then
     Exit(True);
   LIsMiniBoss := FActors[0] is TMiniBoss;
-  Result := TMap.Map.Hero.Level >= FActors[0].Level;
+  LHeroArmed := TMap.Map.Hero.Weapon <> hwNo;
+  Result := CanWinFight() or (IsBanish and not LHeroArmed);
   if Result then
   begin
+    if not CanWinFight() and IsBanish then 
+      ClearBonuses();
     //WritelnLog(Format('Hero level %d defeated enemy level %d in tower %d stock %d', 
     //  [TMap.Map.Hero.Level, FActors[0].Level, TMap.Map.HeroTowerIndex, TMap.Map.HeroStockIndex]));
-    ALevelUp := FActors[0].Level div Max(1, TMap.Map.HeroTowerIndex * 2);
+    ALevelUp := LevelUp(FActors[0].Level div Max(1, TMap.Map.HeroTowerIndex * 2));
     TMap.Map.Hero.Level := TMap.Map.Hero.Level + ALevelUp;
-    LLootChanceModifier := IIF(FActors[0] is TBoss, 0, IIF(LIsMiniBoss, 100, 1));
+    LLootChanceModifier := IIF(IsEternal or (FActors[0] is TBoss), 0, IIF(LIsMiniBoss, 100, 1));
     FActors.Delete(0);
-    LHeroArmed := TMap.Map.Hero.Weapon <> hwNo;
     // 25% chance to spawn random weapon loot if not armed, 50% to spawn same weapon if armed
     if (Random(100) < (25 + 25 * Ord(LHeroArmed)) * LLootChanceModifier) and not IsSchool() then
     begin    
@@ -535,7 +551,7 @@ end;
 
 function TBoss.GetVisualHasSecret(): Boolean;
 begin
-  Result := not FRevealed and Visual.Contains('?');
+  Result := True;
 end;
 
 constructor TBoss.Create(AOwner: TComponent; ATower, AStock: Integer);
@@ -555,10 +571,10 @@ begin
   else
   begin
     LAntiDifficulty := Ord(High(NDifficulty)) - Ord(Difficulty());
-    FLevel := 4 + Random(4) + Random(4) + Random(4 + LAntiDifficulty);
-    FWeapons[hwPlus] := 2 + Random(2 + LAntiDifficulty div 2);
-    FWeapons[hwMinus] := 1 + Random(2 + LAntiDifficulty div 2);
-    FWeapons[hwMultiply] := 1 + Random(2 + LAntiDifficulty div 2);
+    FLevel := 8 + Random(4 + LAntiDifficulty);
+    FWeapons[hwPlus] := Ord(not IsEternal) * (2 + Random(2 + LAntiDifficulty div 2) + WeaponBonus(sgShuriken));
+    FWeapons[hwMinus] := Ord(not IsEternal) * (1 + Random(2 + LAntiDifficulty div 2) + WeaponBonus(sgKunai));
+    FWeapons[hwMultiply] := Ord(not IsEternal) * (1 + Random(2 + LAntiDifficulty div 2) + WeaponBonus(sgStar));
   end;
 end;
 
@@ -581,6 +597,11 @@ end;
 procedure THero.GiveWeapon(AWeapon: NHeroWeapon);
 begin
   Inc(FWeapons[AWeapon]);
+end;
+
+function THero.GetVisual(): string;
+begin
+  Result := IIF(IsEternal, '', inherited);
 end;
 
 constructor TMiniBoss.Create(AOwner: TComponent; ATower, AStock: Integer);

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas width="512" height="512" imagePath="tf-weapon-fight.png">
+  <SubTexture x="0" y="326" fps="0.5" name="default_1" width="196" height="186"/>
+  <SubTexture x="196" y="363" name="default_2" width="149" height="149"/>
+  <SubTexture x="0" y="190" name="default_3" width="212" height="136"/>
+  <SubTexture x="212" y="200" name="default_4" width="165" height="126"/>
+</TextureAtlas>

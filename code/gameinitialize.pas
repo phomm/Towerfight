@@ -61,6 +61,13 @@ begin
   ViewScore := TViewScore.Create(Application);
   {$endregion 'Castle View Creation'}
 
+  if FirstStart() then
+  begin
+    WriteAnalyticsLog('First start');
+    SetFirstStart(False);
+  end;
+  WriteAnalyticsLog('Application version: ' + ApplicationProperties.Version);
+
   Window.Container.View := ViewMain;
   Window.OnCloseQuery := ViewMain.WindowCloseQuery;
   ApplicationProperties.OnUpdate.Add(ViewMain.WindowCloseExecute);

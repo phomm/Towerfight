@@ -53,14 +53,13 @@ procedure WriteAnalyticsLog(const AMessage: string);
 implementation
 
 uses 
-// System
-  fpjson,
 // Castle
   CastleUtils, CastleStringUtils,
 // Own
   castlerest;
 
 const
+  SendAnalyticsInDebug = False;
   Analytics = 'Analytics:';
   IncludedLogPrefixes: array[0..0] of string = (
     Analytics
@@ -106,6 +105,11 @@ procedure TLogHandler.LogCallback(const Message: String);
 var
   LJson: TJSONObject;
 begin
+  {$IFDEF DEBUG}
+  if not SendAnalyticsInDebug then
+    Exit;
+  {$ENDIF}
+
   { Use InsideLogCallback to prevent from infinite recursion,
     in case anything inside would also cause WritelnLog. }
   if InsideLogCallback then Exit;

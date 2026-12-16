@@ -47,7 +47,7 @@ type
 
   TMoveUpBehavior = class(TCastleBehavior)
   strict private
-    FSpeedX, FSpeedY: Single;
+    FSpeedX, FSpeedY, FAttenuation: Single;
     FActiveInEditor: Boolean;
   public
     constructor Create(AOwner: TComponent); override;
@@ -57,6 +57,7 @@ type
     property SpeedX: Single read FSpeedX write FSpeedX default 0;
     property SpeedY: Single read FSpeedY write FSpeedY default 1;
     property ActiveInEditor: Boolean read FActiveInEditor write FActiveInEditor default False;
+    property Attenuation: Single read FAttenuation write FAttenuation default 1;
   end;
 
   TScalingBehavior = class(TCastleBehavior)
@@ -183,11 +184,12 @@ begin
   inherited;
   FSpeedX := 0;
   FSpeedY := 1;
+  FAttenuation := 1;
 end;
 
 function TMoveUpBehavior.PropertySections(const APropertyName: String): TPropertySections;
 begin
-  if ArrayContainsString(APropertyName, ['SpeedX', 'SpeedY', 'ActiveInEditor']) then
+  if ArrayContainsString(APropertyName, ['SpeedX', 'SpeedY', 'Attenuation', 'ActiveInEditor']) then
     Result := [psBasic]
   else
     Result := inherited PropertySections(APropertyName);
@@ -200,7 +202,11 @@ begin
   if FActiveInEditor then
 {$ENDIF}
     if Assigned(Parent) and Parent.Exists then
+    begin
       Parent.Translation := Parent.Translation + Vector3(FSpeedX, FSpeedY, 0) * SecondsPassed;
+      FSpeedX := FSpeedX * FAttenuation;
+      FSpeedY := FSpeedY * FAttenuation;
+    end;
 end;
 
 constructor TScalingBehavior.Create(AOwner: TComponent);

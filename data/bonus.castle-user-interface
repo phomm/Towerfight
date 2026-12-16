@@ -1,0 +1,105 @@
+{
+  "$$ClassName" : "TCastleButton",
+  "AutoSize" : false,
+  "CustomBackground" : true,
+  "CustomBackgroundDisabled" : {
+    "$$ClassName" : "TCastleImagePersistent",
+    "Url" : "castle-data:/resources/cell-disabled.png"
+  },
+  "CustomBackgroundFocused" : {
+    "$$ClassName" : "TCastleImagePersistent",
+    "Url" : "castle-data:/resources/cell.png"
+  },
+  "CustomBackgroundNormal" : {
+    "$$ClassName" : "TCastleImagePersistent",
+    "ColorPersistent" : {
+      "$$ClassName" : "TCastleColorPersistent",
+      "Alpha" : 7.5686275959014893E-001
+    },
+    "Url" : "castle-data:/resources/cell.png"
+  },
+  "CustomBackgroundPressed" : {
+    "$$ClassName" : "TCastleImagePersistent",
+    "ColorPersistent" : {
+      "$$ClassName" : "TCastleColorPersistent",
+      "Blue" : 8.6666667461395264E-001,
+      "Red" : 8.6666667461395264E-001
+    },
+    "Url" : "castle-data:/resources/cell.png"
+  },
+  "Height" : 2.0000000000000000E+002,
+  "HorizontalAnchorParent" : "hpMiddle",
+  "HorizontalAnchorSelf" : "hpMiddle",
+  "Image" : {
+    "$$ClassName" : "TCastleImagePersistent"
+  },
+  "Name" : "ControlBonus",
+  "Toggle" : true,
+  "VerticalAnchorParent" : "vpMiddle",
+  "VerticalAnchorSelf" : "vpMiddle",
+  "Width" : 2.4000000000000000E+002,
+  "$Children" : [
+    {
+      "$$ClassName" : "TCastleImageControl",
+      "Content" : {
+        "$$ClassName" : "TCastleImagePersistent",
+        "Url" : "castle-data:/resources/weapon-shuriken.png"
+      },
+      "Height" : 6.4000000000000000E+001,
+      "HorizontalAnchorParent" : "hpRight",
+      "HorizontalAnchorSelf" : "hpRight",
+      "Name" : "ImageBonus",
+      "Stretch" : true,
+      "TranslationPersistent" : {
+        "$$ClassName" : "TCastleVector2Persistent",
+        "X" : -3.0000000000000000E+001,
+        "Y" : -5.0000000000000000E+000
+      },
+      "VerticalAnchorParent" : "vpTop",
+      "VerticalAnchorSelf" : "vpTop",
+      "Width" : 6.4000000000000000E+001
+    },
+    {
+      "$$ClassName" : "TCastleVerticalGroup",
+      "Name" : "VerticalGroup1",
+      "Spacing" : 2.0000000000000000E+001,
+      "TranslationPersistent" : {
+        "$$ClassName" : "TCastleVector2Persistent",
+        "X" : 3.0000000000000000E+001,
+        "Y" : -1.0000000000000000E+001
+      },
+      "VerticalAnchorParent" : "vpTop",
+      "VerticalAnchorSelf" : "vpTop",
+      "$Children" : [
+        {
+          "$$ClassName" : "TCastleLabel",
+          "Alignment" : "hpMiddle",
+          "FontSize" : 4.0000000000000000E+001,
+          "Name" : "LabelTitle",
+          "Text" : [
+            "Title"
+          ],
+          "VerticalAnchorParent" : "vpTop",
+          "VerticalAnchorSelf" : "vpTop"
+        },
+        {
+          "$$ClassName" : "TCastleLabel",
+          "FontSize" : 3.0000000000000000E+001,
+          "Name" : "LabelDescription",
+          "Text" : [
+            "lorem ",
+            "ipsum",
+            "dolor",
+            "sit amet"
+          ],
+          "TranslationPersistent" : {
+            "$$ClassName" : "TCastleVector2Persistent",
+            "Y" : -5.0000000000000000E+001
+          },
+          "VerticalAnchorParent" : "vpTop",
+          "VerticalAnchorSelf" : "vpTop"
+        }
+      ]
+    }
+  ]
+}

@@ -41,6 +41,9 @@ procedure SetIsSchool(AValue: Boolean);
 function IsAnalytics(): Boolean;
 procedure SetIsAnalytics(AValue: Boolean);
 
+function FirstStart(): Boolean;
+procedure SetFirstStart(AValue: Boolean);
+
 implementation
 
 uses 
@@ -66,6 +69,8 @@ const
   IsSchoolDefault = False;
   AnalyticsKey = 'Analytics';
   AnalyticsDefault = True;
+  FirstStartKey = 'FirstStart';
+  FirstStartDefault = True;
 
 procedure SetValue<T>(const AKey: string; AValue: T);
 begin
@@ -163,6 +168,16 @@ procedure SetIsAnalytics(AValue: Boolean);
 begin
   SetValue<Boolean>(AnalyticsKey, AValue);
   ApplicationProperties.OnLog.Add(TLogHandler.Instance.LogCallback);
+end;
+
+function FirstStart(): Boolean;
+begin
+  Result := UserConfig.GetValue(FirstStartKey, FirstStartDefault);
+end;
+
+procedure SetFirstStart(AValue: Boolean);
+begin
+  SetValue<Boolean>(FirstStartKey, AValue);
 end;
 
 end.

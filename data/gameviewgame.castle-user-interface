@@ -436,7 +436,6 @@
             {
               "$$ClassName" : "TCastleHorizontalGroup",
               "Name" : "GroupWeapons",
-              "Spacing" : 2.0000000000000000E+000,
               "VerticalAnchorParent" : "vpTop",
               "VerticalAnchorSelf" : "vpTop",
               "$Children" : [
@@ -449,9 +448,9 @@
                   "$Children" : [
                     {
                       "$$ClassName" : "TCastleButton",
-                      "BorderColorPersistent" : {
-                        "$$ClassName" : "TCastleColorPersistent",
-                        "Alpha" : 1.0000000000000000E+000
+                      "Border" : {
+                        "$$ClassName" : "TBorder",
+                        "AllSides" : 4.0000000000000000E+000
                       },
                       "CustomBackground" : true,
                       "CustomBackgroundDisabled" : {
@@ -503,16 +502,16 @@
                   "Name" : "Group2",
                   "TranslationPersistent" : {
                     "$$ClassName" : "TCastleVector2Persistent",
-                    "X" : 1.5799998474121094E+002
+                    "X" : 1.5600000000000000E+002
                   },
                   "VerticalAnchorParent" : "vpMiddle",
                   "VerticalAnchorSelf" : "vpMiddle",
                   "$Children" : [
                     {
                       "$$ClassName" : "TCastleButton",
-                      "BorderColorPersistent" : {
-                        "$$ClassName" : "TCastleColorPersistent",
-                        "Alpha" : 1.0000000000000000E+000
+                      "Border" : {
+                        "$$ClassName" : "TBorder",
+                        "AllSides" : 4.0000000000000000E+000
                       },
                       "Caption" : "X",
                       "CustomBackground" : true,
@@ -675,16 +674,16 @@
                   "Name" : "Group3",
                   "TranslationPersistent" : {
                     "$$ClassName" : "TCastleVector2Persistent",
-                    "X" : 3.0743997192382812E+002
+                    "X" : 3.1144000244140625E+002
                   },
                   "VerticalAnchorParent" : "vpMiddle",
                   "VerticalAnchorSelf" : "vpMiddle",
                   "$Children" : [
                     {
                       "$$ClassName" : "TCastleButton",
-                      "BorderColorPersistent" : {
-                        "$$ClassName" : "TCastleColorPersistent",
-                        "Alpha" : 1.0000000000000000E+000
+                      "Border" : {
+                        "$$ClassName" : "TBorder",
+                        "AllSides" : 4.0000000000000000E+000
                       },
                       "Caption" : "X",
                       "CustomBackground" : true,
@@ -848,16 +847,16 @@
                   "Name" : "Group4",
                   "TranslationPersistent" : {
                     "$$ClassName" : "TCastleVector2Persistent",
-                    "X" : 4.7987994384765625E+002
+                    "X" : 4.8988000488281250E+002
                   },
                   "VerticalAnchorParent" : "vpMiddle",
                   "VerticalAnchorSelf" : "vpMiddle",
                   "$Children" : [
                     {
                       "$$ClassName" : "TCastleButton",
-                      "BorderColorPersistent" : {
-                        "$$ClassName" : "TCastleColorPersistent",
-                        "Alpha" : 1.0000000000000000E+000
+                      "Border" : {
+                        "$$ClassName" : "TBorder",
+                        "AllSides" : 4.0000000000000000E+000
                       },
                       "Caption" : "X",
                       "CustomBackground" : true,
@@ -882,7 +881,7 @@
                         "$$ClassName" : "TCastleImagePersistent",
                         "Url" : "castle-data:/resources/weapon-star.png"
                       },
-                      "ImageScale" : 2.7000001072883606E-001,
+                      "ImageScale" : 2.3999999463558197E-001,
                       "Name" : "WeaponMultiply",
                       "PaddingHorizontal" : 2.0000000000000000E+000,
                       "Toggle" : true,

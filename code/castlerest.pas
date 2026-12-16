@@ -12,6 +12,11 @@ uses
   ;
 
 type
+
+  TJsonObject = fpjson.TJSONObject;
+  TJsonArray = fpjson.TJSONArray;
+  TJsonEnum = fpjson.TJSONEnum;
+  
   TRetStringEvent = procedure(const AStr: string; ASuccess: Boolean) of object;
 
   TCastleRest = class
