@@ -215,7 +215,9 @@ var
   var
     LBonus: RBonus;
   begin
-    Result := IfThen(HasBonus(sgNone, LBonus, ggExp), Ceil(AValue * (1 + LBonus.Value / 100)), AValue);
+    Result := AValue;
+    if HasBonus(sgNone, LBonus, ggExp) then
+      Result := Ceil(AValue * (100 + LBonus.Value) / 100);
   end;
 begin
   if not HasEnemy() then
