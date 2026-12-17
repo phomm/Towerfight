@@ -74,6 +74,8 @@ begin
   FPlayingSound.Sound := SoundScore;
   FPlayingSound.Loop := True;
   FPlayingSound.Pitch := 10;
+  if ViewWin.Score <> TMap.Map.Hero.Level then
+    SoundEngine.Play(FPlayingSound);
 
   LTextColor := TextScore.Color;
   TextScore.CustomFont := Container.DefaultFont as TCastleFont;
@@ -135,11 +137,7 @@ begin
 
   FSeconds := FSeconds + SecondsPassed;
   if FSeconds >= SecondsToCenter then
-  begin
-    TimerClose.Exists := True;
-    if ViewWin.Score <> TMap.Map.Hero.Level then
-      SoundEngine.Play(FPlayingSound);
-  end
+    TimerClose.Exists := True
   else
   begin
     LFactor := FSeconds / SecondsToCenter;
