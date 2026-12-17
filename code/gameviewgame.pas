@@ -76,6 +76,7 @@ type
     procedure TimerHintTick(ASender: TObject);
     procedure WeaponHint(ADoShow: Boolean; AWeapon: NHeroWeapon = hwNo);
     procedure VisualizeTime();
+    procedure UpdateHeroRoomImage(ARoom: TRoomComponent);
     procedure UpdateRooms();
     procedure UpdateMiniBossRooms();
     procedure WeaponClick(AWeapon: NHeroWeapon; AFromUser: Boolean = False);
@@ -427,8 +428,13 @@ begin
       Exit; // block clicking on other rooms until current lesson is done
   end;
   
-  if not Map.SetHeroRoom(LRoom.Tag) or not Map.HeroRoom.HasEnemy() then
+  if not Map.SetHeroRoom(LRoom.Tag) then
     Exit;
+  if not Map.HeroRoom.HasEnemy() then
+  begin
+    UpdateHeroRoomImage(LRoom);
+    Exit;
+  end;
 
   if not IsSchool() and Map.HeroRoom.Actors[0].VisualHasSecret and (Map.Hero.Weapon = hwNo) then
     RunBattleCryAnim(LRoom)
@@ -441,19 +447,7 @@ var
   LRoom: TRoomComponent;
 begin
   LRoom := ASender as TRoomComponent;
-  // Hide image on previously active button
-  if Assigned(FPreviousRoom) and (FPreviousRoom <> LRoom) then
-  begin
-    FPreviousRoom.LabelLeft.Caption := '';
-    FPreviousRoom.ImageLeft.Url := '';
-    FPreviousRoom.ImageHeroWeapon.Url := '';
-  end;
-  
-  // Show image on currently clicked button
-  FPreviousRoom := LRoom;  
-  LRoom.ImageLeft.Url := Map.Hero.AssetId;
-  LRoom.LabelLeft.Caption := Map.Hero.Visual;
-  SwitchHeroWeaponImage();
+  UpdateHeroRoomImage(LRoom);
 
   if (Map.Hero.Weapon = hwNo) or (Map.HeroRoom.Actors[0] is TBoss) then
     RoomFight(LRoom)
@@ -465,6 +459,23 @@ begin
       ', stock ' + (LRoom.Tag mod 10 + 1).ToString + ', weapon ' + WeaponToOperation[Map.Hero.Weapon] + 
       ', level ' + Map.Hero.Level.ToString + ', formula ' + Map.HeroRoom.Actors[0].Visual);
   end;
+end;
+
+procedure TViewGame.UpdateHeroRoomImage(ARoom: TRoomComponent);
+begin
+  // Hide image on previously active button
+  if Assigned(FPreviousRoom) and (FPreviousRoom <> ARoom) then
+  begin
+    FPreviousRoom.LabelLeft.Caption := '';
+    FPreviousRoom.ImageLeft.Url := '';
+    FPreviousRoom.ImageHeroWeapon.Url := '';
+  end;
+
+  // Show image on currently clicked button
+  FPreviousRoom := ARoom;
+  ARoom.ImageLeft.Url := Map.Hero.AssetId;
+  ARoom.LabelLeft.Caption := Map.Hero.Visual;
+  SwitchHeroWeaponImage();
 end;
 
 procedure TViewGame.RoomFight(ARoom: TRoomComponent);
