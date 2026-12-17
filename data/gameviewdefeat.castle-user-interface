@@ -109,7 +109,6 @@
             {
               "$$ClassName" : "TCastleHorizontalGroup",
               "Name" : "GroupBonus",
-              "Spacing" : 4.0000000000000000E+001,
               "TranslationPersistent" : {
                 "$$ClassName" : "TCastleVector2Persistent",
                 "Y" : -8.6000000000000000E+001

@@ -27,7 +27,7 @@
     },
     "Url" : "castle-data:/resources/cell.png"
   },
-  "Height" : 2.0000000000000000E+002,
+  "Height" : 3.0000000000000000E+002,
   "HorizontalAnchorParent" : "hpMiddle",
   "HorizontalAnchorSelf" : "hpMiddle",
   "Image" : {
@@ -37,7 +37,7 @@
   "Toggle" : true,
   "VerticalAnchorParent" : "vpMiddle",
   "VerticalAnchorSelf" : "vpMiddle",
-  "Width" : 2.4000000000000000E+002,
+  "Width" : 3.0000000000000000E+002,
   "$Children" : [
     {
       "$$ClassName" : "TCastleImageControl",
@@ -45,36 +45,26 @@
         "$$ClassName" : "TCastleImagePersistent",
         "Url" : "castle-data:/resources/weapon-shuriken.png"
       },
-      "Height" : 6.4000000000000000E+001,
-      "HorizontalAnchorParent" : "hpRight",
-      "HorizontalAnchorSelf" : "hpRight",
+      "HorizontalAnchorParent" : "hpMiddle",
+      "HorizontalAnchorSelf" : "hpMiddle",
       "Name" : "ImageBonus",
-      "Stretch" : true,
-      "TranslationPersistent" : {
-        "$$ClassName" : "TCastleVector2Persistent",
-        "X" : -3.0000000000000000E+001,
-        "Y" : -5.0000000000000000E+000
-      },
-      "VerticalAnchorParent" : "vpTop",
-      "VerticalAnchorSelf" : "vpTop",
-      "Width" : 6.4000000000000000E+001
+      "Stretch" : true
     },
     {
       "$$ClassName" : "TCastleVerticalGroup",
+      "Alignment" : "hpMiddle",
+      "HorizontalAnchorParent" : "hpMiddle",
+      "HorizontalAnchorSelf" : "hpMiddle",
       "Name" : "VerticalGroup1",
-      "Spacing" : 2.0000000000000000E+001,
-      "TranslationPersistent" : {
-        "$$ClassName" : "TCastleVector2Persistent",
-        "X" : 3.0000000000000000E+001,
-        "Y" : -1.0000000000000000E+001
-      },
       "VerticalAnchorParent" : "vpTop",
       "VerticalAnchorSelf" : "vpTop",
       "$Children" : [
         {
           "$$ClassName" : "TCastleLabel",
           "Alignment" : "hpMiddle",
-          "FontSize" : 4.0000000000000000E+001,
+          "FontScale" : 1.7999999523162842E+000,
+          "HorizontalAnchorParent" : "hpMiddle",
+          "HorizontalAnchorSelf" : "hpMiddle",
           "Name" : "LabelTitle",
           "Text" : [
             "Title"
@@ -84,7 +74,10 @@
         },
         {
           "$$ClassName" : "TCastleLabel",
-          "FontSize" : 3.0000000000000000E+001,
+          "Alignment" : "hpMiddle",
+          "FontScale" : 1.2000000476837158E+000,
+          "HorizontalAnchorParent" : "hpMiddle",
+          "HorizontalAnchorSelf" : "hpMiddle",
           "Name" : "LabelDescription",
           "Text" : [
             "lorem ",
@@ -94,7 +87,7 @@
           ],
           "TranslationPersistent" : {
             "$$ClassName" : "TCastleVector2Persistent",
-            "Y" : -5.0000000000000000E+001
+            "Y" : -4.3199996948242188E+001
           },
           "VerticalAnchorParent" : "vpTop",
           "VerticalAnchorSelf" : "vpTop"
