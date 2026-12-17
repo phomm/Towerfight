@@ -85,6 +85,11 @@
       "$$ClassName" : "TCastleSound",
       "Name" : "Fight12",
       "Url" : "castle-data:/music/sounds/sword-slash/Socapex%20-%20Swordsmall_3.wav"
+    },
+    {
+      "$$ClassName" : "TCastleSound",
+      "Name" : "Shinobi",
+      "Url" : "castle-data:/music/sounds/sword-slash/Socapex%20-%20big%20punch.wav"
     }
   ]
 }

@@ -25,7 +25,7 @@ type
     function GetPressed(): Boolean;
   public
     constructor Create(AOwner: TComponent); override;
-    procedure Init();
+    procedure Init(ABonusId: Integer = -1);
     property OnClick: TNotifyEvent read GetOnClick write SetOnClick;
     property Pressed: Boolean read GetPressed write SetPressed;
   end;
@@ -56,15 +56,15 @@ const
     (Name: 'Ninja|Stars'; Description: '+5 extra|stars'; ImageId: 'WeaponMultiply'; 
       Value: 5; Chance: 5; Group: ggWeapon; Sub: sgStar),
     (Name: 'Banish'; Description: 'Kill 1|deadly enemy|and survive|if mistaken|(weaponless)';
-      ImageId: 'WeaponPlus'; Value: 1; Chance: 1; Group: ggKill; Sub: sgBanish),
+      ImageId: 'BonusBanish'; Value: 1; Chance: 1; Group: ggKill; Sub: sgBanish),
     (Name: 'Sensei'; Description: 'Gain 5%|extra level|from enemies'; 
-      ImageId: 'WeaponPlus'; Value: 5; Chance: 5; Group: ggExp; Sub: sgNone),
+      ImageId: 'BonusSensei'; Value: 5; Chance: 5; Group: ggExp; Sub: sgNone),
     (Name: 'Shinobi'; Description: 'skip 1|deadly fight|but reveal|the formula';
-      ImageId: 'WeaponPlus'; Value: 1; Chance: 1; Group: ggExtra; Sub: sgShinobi),
-    (Name: 'Lucky'; Description: 'Reroll|all these|bonuses'; ImageId: 'WeaponPlus'; 
+      ImageId: 'BonusShinobi'; Value: 1; Chance: 1; Group: ggExtra; Sub: sgShinobi),
+    (Name: 'Lucky'; Description: 'Reroll|all these|bonuses'; ImageId: 'BonusLucky'; 
       Value: 1; Chance: 1; Group: ggExtra; Sub: sgLucky),
     (Name: 'Eternal'; Description: 'Always|win fights|but can not|use weapons|and no timer'; 
-      ImageId: 'WeaponPlus'; Value: 1; Chance: 1; Group: ggKill; Sub: sgEternal)
+      ImageId: 'BonusEternal'; Value: 1; Chance: 1; Group: ggKill; Sub: sgEternal)
   );
 
 function AppliedBonus(): Integer;
@@ -72,6 +72,7 @@ procedure ApplyBonus(AValue: Integer);
 procedure ClearBonuses();
 function HasBonus(ASub: NSubGroup; out ABonus: RBonus; AGroup: NGroup = ggNone): Boolean;
 function WeaponBonus(AWeapon: NSubGroup): Integer;
+function IsNonWeaponBonus(): Boolean;
 function IsEternal(): Boolean;
 function IsShinobi(): Boolean;
 function IsBanish(): Boolean;
@@ -109,6 +110,11 @@ var
   LBonus: RBonus;
 begin
   Result := IIF(HasBonus(AWeapon, LBonus), LBonus.Value, 0);
+end;
+
+function IsNonWeaponBonus(): Boolean;
+begin
+  Result := (TheAppliedBonus > 0) and (Bonuses[TheAppliedBonus].Group <> ggWeapon);
 end;
 
 function IsEternal(): Boolean;
@@ -236,11 +242,14 @@ begin
   AutoSizeToChildren := True;
 end;
 
-procedure TBonusComponent.Init();
+procedure TBonusComponent.Init(ABonusId: Integer = -1);
 var
   LBonus: RBonus;
 begin
-  ControlBonus.Tag := GetRandomBonus();
+  if (ABonusId >= Low(Bonuses)) and (ABonusId <= High(Bonuses)) then
+    ControlBonus.Tag := ABonusId
+  else
+    ControlBonus.Tag := GetRandomBonus();
   LBonus := Bonuses[ControlBonus.Tag];
   LabelTitle.Text.Text := string.Join(NL, SplitString(LBonus.Name, '|'));
   LabelDescription.Text.Text := string.Join(NL, SplitString(LBonus.Description, '|'));

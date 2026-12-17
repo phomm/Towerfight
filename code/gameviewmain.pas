@@ -167,10 +167,7 @@ begin
   inherited;
   if not Assigned(SoundEngine.LoopingChannel[0].Sound) or 
     (Pos('Menu', SoundEngine.LoopingChannel[0].Sound.Name) <= 0) then 
-  begin
     SoundEngine.LoopingChannel[0].Sound := Audio.RandomMenuTheme;
-    SoundEngine.LoopingChannel[0].Sound.Volume := MusicLevel() / 100;
-  end;
   SetIsSchool(False);
 end;
 
@@ -181,7 +178,7 @@ begin
   {$IFDEF DEBUG}
   if TCastleButton(Sender).Tag = DebugWinTag then
   begin
-    ViewWin.Score := Random(100000) + 1;
+    ViewWin.Score := Random(10) + 1;
     Container.View := ViewWin;
     Exit;
   end;

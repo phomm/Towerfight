@@ -62,7 +62,6 @@ begin
   ButtonSubmit.OnClick := ButtonSubmitClick;
   ButtonRandomName.OnClick := ButtonRandomNameClick;
   SoundEngine.LoopingChannel[0].Sound := Audio.RandomWinTheme;
-  SoundEngine.LoopingChannel[0].Sound.Volume := 5 * MusicLevel() / 100;
   ImageControl1.Exists := not IsSchool();
   ClearBonuses();
 end;

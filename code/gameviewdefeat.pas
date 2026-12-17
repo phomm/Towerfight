@@ -50,14 +50,12 @@ begin
   inherited;
   ButtonMenu.OnClick := ButtonMenuClick;
   SoundEngine.LoopingChannel[0].Sound := Audio.RandomLoseTheme;
-  SoundEngine.LoopingChannel[0].Sound.Volume := 5 * MusicLevel() / 100;
   LoadBonuses();
 end;
 
 procedure TViewDefeat.LoadBonuses();
   var 
     LBonusComponent: TBonusComponent;
-    LBonusUI: TCastleUserInterface;
     I: Integer;
   begin
     GroupBonus.ClearControls();
@@ -65,9 +63,8 @@ procedure TViewDefeat.LoadBonuses();
     for I := 1 to MaxAvailableBonuses do
       begin
         LBonusComponent := TBonusComponent.Create(GroupBonus);
-        LBonusUI := FactoryBonus.ComponentLoad(GroupBonus, LBonusComponent) as TCastleUserInterface;
+        LBonusComponent.InsertFront(FactoryBonus.ComponentLoad(GroupBonus, LBonusComponent) as TCastleUserInterface);
         LBonusComponent.Init();
-        LBonusComponent.InsertFront(LBonusUI);
         LBonusComponent.OnClick := ButtonBonusClick;
         GroupBonus.InsertFront(LBonusComponent);
       end;

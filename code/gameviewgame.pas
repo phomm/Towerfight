@@ -20,10 +20,10 @@ type
       These fields will be automatically initialized at Start. }
     ButtonDefeat, ButtonGameTime, WeaponPlus, WeaponMinus, WeaponNo, WeaponMultiply: TCastleButton;
     GroupTowers: TCastleHorizontalGroup;
-    FactoryTower, FactoryRoom: TCastleComponentFactory;
+    FactoryTower, FactoryRoom, FactoryBonus: TCastleComponentFactory;
     BloodSplash0, BloodSplash1, BloodSplash2, SceneLessonArrow, SwordSlash: TCastleScene;
     Viewport1, HighlightPlus, HighlightMinus, HighlightMultiply, ViewportLevelUp: TCastleViewport;
-    ImageWeapon: TCastleImageControl;
+    ImageWeapon, ImageBonus, ImageBonusBack: TCastleImageControl;
     TimerBlood, TimerGame, TimerHint, TimerLesson: TCastleTimer;
     TextLevelUp: TCastleText;
     SoundTimer: TCastleSound;
@@ -76,10 +76,12 @@ type
     procedure TimerHintTick(ASender: TObject);
     procedure WeaponHint(ADoShow: Boolean; AWeapon: NHeroWeapon = hwNo);
     procedure VisualizeTime();
+    procedure UpdateHeroRoomImage(ARoom: TRoomComponent);
     procedure UpdateRooms();
     procedure UpdateMiniBossRooms();
     procedure WeaponClick(AWeapon: NHeroWeapon; AFromUser: Boolean = False);
     procedure SwitchHeroWeaponImage(AForce: Boolean = False);
+    procedure SetupBonusControl();
   private const
     TicksToFlyWeapon = 30; // animation will last 0.5 seconds (30 ticks * 16 ms)
     DangerSeconds = 30; // Timer turns red and ticking  
@@ -248,6 +250,29 @@ begin
   UpdateRooms();
   if IsSchool() then
     SetupSchool();
+  SetupBonusControl();
+end;
+
+procedure TViewGame.SetupBonusControl();
+var
+  LBonusComponent: TBonusComponent;
+  LBonusUI: TCastleUserInterface;
+begin
+  ImageBonus.Exists := IsNonWeaponBonus();
+  ImageBonusBack.Exists := IsNonWeaponBonus();
+  if IsNonWeaponBonus() then
+  begin
+    ImageBonus.URL := Images().GetImageUrl(Bonuses[AppliedBonus].ImageId);
+    LBonusComponent := TBonusComponent.Create(ImageBonus);
+    LBonusUI := FactoryBonus.ComponentLoad(ImageBonus, LBonusComponent) as TCastleUserInterface;
+    LBonusComponent.Init(AppliedBonus);
+    LBonusComponent.InsertFront(LBonusUI);
+    LBonusComponent.Free();
+    LBonusUI.Exists := False;
+    ImageBonusBack.InsertFront(LBonusUI);
+    LBonusUI.Translation := Vector2(ImageBonusBack.EffectiveWidth, 0);
+    ImageBonusBack.TooltipControl := LBonusUI;
+  end;
 end;
 
 function TViewGame.GetTower(ATowerIndex: Integer): TCastleUserInterface;
@@ -427,8 +452,13 @@ begin
       Exit; // block clicking on other rooms until current lesson is done
   end;
   
-  if not Map.SetHeroRoom(LRoom.Tag) or not Map.HeroRoom.HasEnemy() then
+  if not Map.SetHeroRoom(LRoom.Tag) then
     Exit;
+  if not Map.HeroRoom.HasEnemy() then
+  begin
+    UpdateHeroRoomImage(LRoom);
+    Exit;
+  end;
 
   if not IsSchool() and Map.HeroRoom.Actors[0].VisualHasSecret and (Map.Hero.Weapon = hwNo) then
     RunBattleCryAnim(LRoom)
@@ -441,19 +471,7 @@ var
   LRoom: TRoomComponent;
 begin
   LRoom := ASender as TRoomComponent;
-  // Hide image on previously active button
-  if Assigned(FPreviousRoom) and (FPreviousRoom <> LRoom) then
-  begin
-    FPreviousRoom.LabelLeft.Caption := '';
-    FPreviousRoom.ImageLeft.Url := '';
-    FPreviousRoom.ImageHeroWeapon.Url := '';
-  end;
-  
-  // Show image on currently clicked button
-  FPreviousRoom := LRoom;  
-  LRoom.ImageLeft.Url := Map.Hero.AssetId;
-  LRoom.LabelLeft.Caption := Map.Hero.Visual;
-  SwitchHeroWeaponImage();
+  UpdateHeroRoomImage(LRoom);
 
   if (Map.Hero.Weapon = hwNo) or (Map.HeroRoom.Actors[0] is TBoss) then
     RoomFight(LRoom)
@@ -467,11 +485,29 @@ begin
   end;
 end;
 
+procedure TViewGame.UpdateHeroRoomImage(ARoom: TRoomComponent);
+begin
+  // Hide image on previously active button
+  if Assigned(FPreviousRoom) and (FPreviousRoom <> ARoom) then
+  begin
+    FPreviousRoom.LabelLeft.Caption := '';
+    FPreviousRoom.ImageLeft.Url := '';
+    FPreviousRoom.ImageHeroWeapon.Url := '';
+  end;
+
+  // Show image on currently clicked button
+  FPreviousRoom := ARoom;
+  ARoom.ImageLeft.Url := Map.Hero.AssetId;
+  ARoom.LabelLeft.Caption := Map.Hero.Visual;
+  SwitchHeroWeaponImage();
+end;
+
 procedure TViewGame.RoomFight(ARoom: TRoomComponent);
 var
   LActor: TActor;
   LRoom: TRoom;
   LLevelUp: Integer;
+  LIsBanish: Boolean;
 begin
   SceneLessonArrow.Exists := False;
   LRoom := Map.GetRoomByIndex(ARoom.Tag);
@@ -482,10 +518,15 @@ begin
   begin
     WeaponClick(hwNo); 
     ClearBonuses();
+    SetupBonusControl();
+    Audio.PlaySoundByName('Shinobi');
     Exit;
   end;
+  LIsBanish := IsBanish;
   if Map.HeroRoom.Fight({out} LLevelUp) then
   begin
+    if LIsBanish and not IsBanish then
+      SetupBonusControl();
     SoundEngine.Play(Audio.RandomFightSound);
     RunAnimation('default' + Random(SwordSlash.AnimationsList.Count).ToString, SwordSlash, ARoom);
     RunAnimation('default', RandomBloodSplash(), ARoom);
