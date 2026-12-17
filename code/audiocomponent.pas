@@ -126,7 +126,6 @@ begin
   LPlayingSound.FreeOnStop := True;
   LPlayingSound.Sound := LSound;
   LPlayingSound.Volume := MusicLevel() / 100;
-  WriteLnLog('Audio', Format('Playing sound "%s" volume: %d', [AName, LPlayingSound.Volume]));
   SoundEngine.Play(LPlayingSound);
 end;
 

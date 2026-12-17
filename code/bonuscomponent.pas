@@ -25,7 +25,7 @@ type
     function GetPressed(): Boolean;
   public
     constructor Create(AOwner: TComponent); override;
-    procedure Init();
+    procedure Init(ABonusId: Integer = -1);
     property OnClick: TNotifyEvent read GetOnClick write SetOnClick;
     property Pressed: Boolean read GetPressed write SetPressed;
   end;
@@ -72,6 +72,7 @@ procedure ApplyBonus(AValue: Integer);
 procedure ClearBonuses();
 function HasBonus(ASub: NSubGroup; out ABonus: RBonus; AGroup: NGroup = ggNone): Boolean;
 function WeaponBonus(AWeapon: NSubGroup): Integer;
+function IsNonWeaponBonus(): Boolean;
 function IsEternal(): Boolean;
 function IsShinobi(): Boolean;
 function IsBanish(): Boolean;
@@ -109,6 +110,11 @@ var
   LBonus: RBonus;
 begin
   Result := IIF(HasBonus(AWeapon, LBonus), LBonus.Value, 0);
+end;
+
+function IsNonWeaponBonus(): Boolean;
+begin
+  Result := (TheAppliedBonus > 0) and (Bonuses[TheAppliedBonus].Group <> ggWeapon);
 end;
 
 function IsEternal(): Boolean;
@@ -236,11 +242,14 @@ begin
   AutoSizeToChildren := True;
 end;
 
-procedure TBonusComponent.Init();
+procedure TBonusComponent.Init(ABonusId: Integer = -1);
 var
   LBonus: RBonus;
 begin
-  ControlBonus.Tag := GetRandomBonus();
+  if (ABonusId >= Low(Bonuses)) and (ABonusId <= High(Bonuses)) then
+    ControlBonus.Tag := ABonusId
+  else
+    ControlBonus.Tag := GetRandomBonus();
   LBonus := Bonuses[ControlBonus.Tag];
   LabelTitle.Text.Text := string.Join(NL, SplitString(LBonus.Name, '|'));
   LabelDescription.Text.Text := string.Join(NL, SplitString(LBonus.Description, '|'));

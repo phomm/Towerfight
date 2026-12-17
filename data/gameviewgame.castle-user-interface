@@ -14,6 +14,11 @@
       "Url" : "castle-data:/room.castle-user-interface"
     },
     {
+      "$$ClassName" : "TCastleComponentFactory",
+      "Name" : "FactoryBonus",
+      "Url" : "castle-data:/bonus.castle-user-interface"
+    },
+    {
       "$$ClassName" : "TCastleSound",
       "Name" : "SoundTimer",
       "Url" : "castle-data:/music/sounds/clock.ogg"
@@ -502,7 +507,7 @@
                   "Name" : "Group2",
                   "TranslationPersistent" : {
                     "$$ClassName" : "TCastleVector2Persistent",
-                    "X" : 1.5600000000000000E+002
+                    "X" : 1.6400000000000000E+002
                   },
                   "VerticalAnchorParent" : "vpMiddle",
                   "VerticalAnchorSelf" : "vpMiddle",
@@ -674,7 +679,7 @@
                   "Name" : "Group3",
                   "TranslationPersistent" : {
                     "$$ClassName" : "TCastleVector2Persistent",
-                    "X" : 3.1144000244140625E+002
+                    "X" : 3.1944000244140625E+002
                   },
                   "VerticalAnchorParent" : "vpMiddle",
                   "VerticalAnchorSelf" : "vpMiddle",
@@ -847,7 +852,7 @@
                   "Name" : "Group4",
                   "TranslationPersistent" : {
                     "$$ClassName" : "TCastleVector2Persistent",
-                    "X" : 4.8988000488281250E+002
+                    "X" : 4.9788000488281250E+002
                   },
                   "VerticalAnchorParent" : "vpMiddle",
                   "VerticalAnchorSelf" : "vpMiddle",
@@ -1014,6 +1019,35 @@
                   ]
                 }
               ]
+            }
+          ]
+        },
+        {
+          "$$ClassName" : "TCastleImageControl",
+          "Content" : {
+            "$$ClassName" : "TCastleImagePersistent",
+            "Url" : "castle-data:/resources/cell-old.png"
+          },
+          "Name" : "ImageBonusBack",
+          "Stretch" : true,
+          "TranslationPersistent" : {
+            "$$ClassName" : "TCastleVector2Persistent",
+            "Y" : -2.4944000244140625E+002
+          },
+          "VerticalAnchorParent" : "vpTop",
+          "VerticalAnchorSelf" : "vpTop",
+          "$Children" : [
+            {
+              "$$ClassName" : "TCastleImageControl",
+              "Content" : {
+                "$$ClassName" : "TCastleImagePersistent"
+              },
+              "HorizontalAnchorParent" : "hpMiddle",
+              "HorizontalAnchorSelf" : "hpMiddle",
+              "Name" : "ImageBonus",
+              "Stretch" : true,
+              "VerticalAnchorParent" : "vpMiddle",
+              "VerticalAnchorSelf" : "vpMiddle"
             }
           ]
         }
