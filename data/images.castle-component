@@ -56,6 +56,31 @@
       "$$ClassName" : "TCastleBitmapFont",
       "ImageUrl" : "castle-data:/resources/weapon-star.png",
       "Name" : "WeaponMultiply"
+    },
+    {
+      "$$ClassName" : "TCastleBitmapFont",
+      "ImageUrl" : "castle-data:/resources/BonusBanish.png",
+      "Name" : "BonusBanish"
+    },
+    {
+      "$$ClassName" : "TCastleBitmapFont",
+      "ImageUrl" : "castle-data:/resources/BonusSensei.png",
+      "Name" : "BonusSensei"
+    },
+    {
+      "$$ClassName" : "TCastleBitmapFont",
+      "ImageUrl" : "castle-data:/resources/BonusShinobi.png",
+      "Name" : "BonusShinobi"
+    },
+    {
+      "$$ClassName" : "TCastleBitmapFont",
+      "ImageUrl" : "castle-data:/resources/BonusLucky.png",
+      "Name" : "BonusLucky"
+    },
+    {
+      "$$ClassName" : "TCastleBitmapFont",
+      "ImageUrl" : "castle-data:/resources/BonusEternal.png",
+      "Name" : "BonusEternal"
     }
   ]
 }

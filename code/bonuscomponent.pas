@@ -56,15 +56,15 @@ const
     (Name: 'Ninja|Stars'; Description: '+5 extra|stars'; ImageId: 'WeaponMultiply'; 
       Value: 5; Chance: 5; Group: ggWeapon; Sub: sgStar),
     (Name: 'Banish'; Description: 'Kill 1|deadly enemy|and survive|if mistaken|(weaponless)';
-      ImageId: 'WeaponPlus'; Value: 1; Chance: 1; Group: ggKill; Sub: sgBanish),
+      ImageId: 'BonusBanish'; Value: 1; Chance: 1; Group: ggKill; Sub: sgBanish),
     (Name: 'Sensei'; Description: 'Gain 5%|extra level|from enemies'; 
-      ImageId: 'WeaponPlus'; Value: 5; Chance: 5; Group: ggExp; Sub: sgNone),
+      ImageId: 'BonusSensei'; Value: 5; Chance: 5; Group: ggExp; Sub: sgNone),
     (Name: 'Shinobi'; Description: 'skip 1|deadly fight|but reveal|the formula';
-      ImageId: 'WeaponPlus'; Value: 1; Chance: 1; Group: ggExtra; Sub: sgShinobi),
-    (Name: 'Lucky'; Description: 'Reroll|all these|bonuses'; ImageId: 'WeaponPlus'; 
+      ImageId: 'BonusShinobi'; Value: 1; Chance: 1; Group: ggExtra; Sub: sgShinobi),
+    (Name: 'Lucky'; Description: 'Reroll|all these|bonuses'; ImageId: 'BonusLucky'; 
       Value: 1; Chance: 1; Group: ggExtra; Sub: sgLucky),
     (Name: 'Eternal'; Description: 'Always|win fights|but can not|use weapons|and no timer'; 
-      ImageId: 'WeaponPlus'; Value: 1; Chance: 1; Group: ggKill; Sub: sgEternal)
+      ImageId: 'BonusEternal'; Value: 1; Chance: 1; Group: ggKill; Sub: sgEternal)
   );
 
 function AppliedBonus(): Integer;
