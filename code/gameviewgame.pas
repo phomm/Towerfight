@@ -242,6 +242,7 @@ begin
   FPlayingSound := TCastlePlayingSound.Create(Self);
   FPlayingSound.Sound := SoundTimer;
   FPlayingSound.Loop := True;
+  FPlayingSound.Volume := SoundLevelToVolume();
 
   FPause := True;
   FGameTicks := IIF(TimerGame.Exists, GameSeconds[Difficulty()], 0);

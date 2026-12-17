@@ -50,7 +50,7 @@ uses
 // castle
   CastleColors, CastleFonts,
 // Own
-  GameViewWin, gameentities;
+  GameViewWin, gameentities, gameoptions;
 
 constructor TViewScore.Create(AOwner: TComponent);
 begin
@@ -74,6 +74,7 @@ begin
   FPlayingSound.Sound := SoundScore;
   FPlayingSound.Loop := True;
   FPlayingSound.Pitch := 10;
+  FPlayingSound.Volume := SoundLevelToVolume();
   if ViewWin.Score <> TMap.Map.Hero.Level then
     SoundEngine.Play(FPlayingSound);
 

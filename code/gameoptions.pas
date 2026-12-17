@@ -14,10 +14,17 @@ type
 /// </summary>
 function Difficulty(): NDifficulty;
 /// <summary>
-/// Current Music Level 0..10, default is 5
+/// Current Music Level 0..100, default is 20
 /// </summary>
 function MusicLevel(): Byte;
 procedure SetMusicLevel(AValue: Byte);
+function MusicLevelToVolume(): Single;
+/// <summary>
+/// Current Sound Level 0..100, default is 100
+/// </summary>
+function SoundLevel(): Byte;
+procedure SetSoundLevel(AValue: Byte);
+function SoundLevelToVolume(): Single;
 procedure SetDifficulty(AValue: NDifficulty);
 function DifficultyName(AValue: NDifficulty): string;
 /// <summary>
@@ -59,6 +66,8 @@ const
   DifficultyKey = 'Difficulty';
   MusicKey = 'Music';
   MusicLevelDefault = 20;
+  SoundKey = 'Sound';
+  SoundLevelDefault = 100;
   FullscreenKey = 'Fullscreen';
   FullscreenDefault = False;
   UseTimerKey = 'UseTimer';
@@ -96,6 +105,26 @@ end;
 procedure SetMusicLevel(AValue: Byte);
 begin
   SetValue<Integer>(MusicKey, AValue);
+end;
+
+function MusicLevelToVolume(): Single;
+begin
+  Result := MusicLevel() / 100;
+end;
+
+function SoundLevel(): Byte;
+begin
+  Result := UserConfig.GetValue(SoundKey, SoundLevelDefault);
+end;
+
+procedure SetSoundLevel(AValue: Byte);
+begin
+  SetValue<Integer>(SoundKey, AValue);
+end;
+
+function SoundLevelToVolume(): Single;
+begin
+  Result := SoundLevel() / 100;
 end;
 
 procedure SetDifficulty(AValue: NDifficulty);

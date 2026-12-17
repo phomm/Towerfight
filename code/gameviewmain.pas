@@ -20,7 +20,7 @@ type
   published
     ButtonStart, ButtonLeaders, ButtonExit, ButtonOptions, ButtonCredits: TCastleButton;
     GroupOptions, GroupDifficulty: TCastleUserInterface;
-    SliderMusic, SliderFullscreen, SliderUseTimer, SliderAnalytics: TCastleIntegerSlider;
+    SliderMusic, SliderSoundLevel, SliderFullscreen, SliderUseTimer, SliderAnalytics: TCastleIntegerSlider;
     FactoryButton: TCastleComponentFactory;
     ImageRoomRoof2, ImageRoomRoof3, ImageOptions, ImageDifficulty: TCastleImageControl;
     LabelFullscreen, LabelUseTimer, LabelAnalytics: TCastleLabel;
@@ -42,6 +42,7 @@ type
     procedure ButtonCreditsClick(Sender: TObject);
     procedure ButtonDifficultyClick(Sender: TObject);
     procedure SliderMusicChange(Sender: TObject);
+    procedure SliderSoundLevelChange(Sender: TObject);
     procedure SliderFullscreenChange(Sender: TObject);
     procedure SliderUseTimerChange(Sender: TObject);
     procedure SliderAnalyticsChange(Sender: TObject);
@@ -133,6 +134,9 @@ begin
   SliderMusic.Value := MusicLevel();
   SliderMusic.OnChange := SliderMusicChange;
 
+  SliderSoundLevel.Value := SoundLevel();
+  SliderSoundLevel.OnChange := SliderSoundLevelChange;
+
   SliderFullscreen.Value := Ord(Fullscreen());
   SliderFullscreen.OnChange := SliderFullscreenChange;
   SliderFullscreenChange(SliderFullscreen);
@@ -204,8 +208,13 @@ var
   LMusicLevel: Integer;
 begin
   LMusicLevel := (Sender as TCastleIntegerSlider).Value;
-  SoundEngine.LoopingChannel[0].Sound.Volume := LMusicLevel / 100;
   SetMusicLevel(LMusicLevel);
+  SoundEngine.LoopingChannel[0].Sound.Volume := MusicLevelToVolume();
+end;
+
+procedure TViewMain.SliderSoundLevelChange(Sender: TObject);
+begin
+  SetSoundLevel((Sender as TCastleIntegerSlider).Value);
 end;
 
 procedure TViewMain.SliderFullscreenChange(Sender: TObject);

@@ -36,7 +36,7 @@ implementation
 
 uses
 // Own
-  gameviewgame;
+  gameviewgame, gameoptions;
 
 constructor TViewBanzai.Create(AOwner: TComponent);
 begin
@@ -53,6 +53,7 @@ begin
   TimerClose.OnTimer := TimerCloseTick;  
   FScalingBehavior.ScaleAdd := Vector3(2, 2, 2);
   ImageBanzai.AddBehavior(FScalingBehavior);
+  SoundBanzai.Volume := SoundLevelToVolume();
   SoundEngine.Play(SoundBanzai);
 end;
 
