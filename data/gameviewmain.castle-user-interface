@@ -382,7 +382,7 @@
               },
               "Caption" : "FullScreen",
               "DisplayValue" : false,
-              "Height" : 5.0000000000000000E+001,
+              "Height" : 8.0000000000000000E+001,
               "Max" : 1,
               "Name" : "SliderFullScreen",
               "Thumb" : {
@@ -402,10 +402,11 @@
               },
               "VerticalAnchorParent" : "vpTop",
               "VerticalAnchorSelf" : "vpTop",
-              "Width" : 3.0000000000000000E+002,
+              "Width" : 4.5000000000000000E+002,
               "$Children" : [
                 {
                   "$$ClassName" : "TCastleLabel",
+                  "FontScale" : 1.5000000000000000E+000,
                   "HorizontalAnchorParent" : "hpMiddle",
                   "HorizontalAnchorSelf" : "hpMiddle",
                   "Name" : "LabelFullScreen",
@@ -425,7 +426,7 @@
               },
               "Caption" : "GameTimer",
               "DisplayValue" : false,
-              "Height" : 5.0000000000000000E+001,
+              "Height" : 8.0000000000000000E+001,
               "Max" : 1,
               "Name" : "SliderUseTimer",
               "Thumb" : {
@@ -441,14 +442,15 @@
               "TranslationPersistent" : {
                 "$$ClassName" : "TCastleVector2Persistent",
                 "X" : 5.0000000000000000E+001,
-                "Y" : -1.0400000000000000E+002
+                "Y" : -1.3400000000000000E+002
               },
               "VerticalAnchorParent" : "vpTop",
               "VerticalAnchorSelf" : "vpTop",
-              "Width" : 3.0000000000000000E+002,
+              "Width" : 4.5000000000000000E+002,
               "$Children" : [
                 {
                   "$$ClassName" : "TCastleLabel",
+                  "FontScale" : 1.5000000000000000E+000,
                   "HorizontalAnchorParent" : "hpMiddle",
                   "HorizontalAnchorSelf" : "hpMiddle",
                   "Name" : "LabelUseTimer",
@@ -468,7 +470,7 @@
               },
               "Caption" : "Analytics",
               "DisplayValue" : false,
-              "Height" : 5.0000000000000000E+001,
+              "Height" : 8.0000000000000000E+001,
               "Max" : 1,
               "Name" : "SliderAnalytics",
               "Thumb" : {
@@ -484,14 +486,15 @@
               "TranslationPersistent" : {
                 "$$ClassName" : "TCastleVector2Persistent",
                 "X" : 5.0000000000000000E+001,
-                "Y" : -1.5800000000000000E+002
+                "Y" : -2.1800000000000000E+002
               },
               "VerticalAnchorParent" : "vpTop",
               "VerticalAnchorSelf" : "vpTop",
-              "Width" : 3.0000000000000000E+002,
+              "Width" : 4.5000000000000000E+002,
               "$Children" : [
                 {
                   "$$ClassName" : "TCastleLabel",
+                  "FontScale" : 1.5000000000000000E+000,
                   "HorizontalAnchorParent" : "hpMiddle",
                   "HorizontalAnchorSelf" : "hpMiddle",
                   "Name" : "LabelAnalytics",
@@ -510,7 +513,8 @@
                 "Url" : "castle-data:/resources/cell-old.png"
               },
               "Caption" : "Music",
-              "Height" : 5.0000000000000000E+001,
+              "FontScale" : 1.5000000000000000E+000,
+              "Height" : 8.0000000000000000E+001,
               "Max" : 100,
               "Name" : "SliderMusic",
               "Thumb" : {
@@ -526,11 +530,11 @@
               "TranslationPersistent" : {
                 "$$ClassName" : "TCastleVector2Persistent",
                 "X" : 5.0000000000000000E+001,
-                "Y" : -2.1200000000000000E+002
+                "Y" : -3.0200000000000000E+002
               },
               "VerticalAnchorParent" : "vpTop",
               "VerticalAnchorSelf" : "vpTop",
-              "Width" : 3.0000000000000000E+002
+              "Width" : 4.5000000000000000E+002
             },
             {
               "$$ClassName" : "TCastleIntegerSlider",
@@ -539,7 +543,8 @@
                 "Url" : "castle-data:/resources/cell-old.png"
               },
               "Caption" : "Sound",
-              "Height" : 5.0000000000000000E+001,
+              "FontScale" : 1.5000000000000000E+000,
+              "Height" : 8.0000000000000000E+001,
               "Max" : 100,
               "Name" : "SliderSoundLevel",
               "Thumb" : {
@@ -555,11 +560,11 @@
               "TranslationPersistent" : {
                 "$$ClassName" : "TCastleVector2Persistent",
                 "X" : 5.0000000000000000E+001,
-                "Y" : -2.6600000000000000E+002
+                "Y" : -3.8600000000000000E+002
               },
               "VerticalAnchorParent" : "vpTop",
               "VerticalAnchorSelf" : "vpTop",
-              "Width" : 3.0000000000000000E+002
+              "Width" : 4.5000000000000000E+002
             }
           ]
         }
@@ -577,7 +582,7 @@
       "Name" : "ImageDifficulty",
       "TranslationPersistent" : {
         "$$ClassName" : "TCastleVector2Persistent",
-        "Y" : 3.0000000000000000E+002
+        "Y" : 2.0000000000000000E+002
       },
       "$Children" : [
         {
