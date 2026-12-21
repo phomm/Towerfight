@@ -83,31 +83,31 @@ end;
 function TAudioComponent.RandomMenuTheme(): TCastleSound;
 begin
   Result := MenuThemes[Random(Length(MenuThemes))];
-  Result.Volume := MusicLevel() / 100;
+  Result.Volume := MusicLevelToVolume();
 end;
 
 function TAudioComponent.RandomBattleTheme(): TCastleSound;
 begin
   Result := BattleThemes[Random(Length(BattleThemes))];
-  Result.Volume := MusicLevel() / 100;
+  Result.Volume := MusicLevelToVolume();
 end;
 
 function TAudioComponent.RandomWinTheme(): TCastleSound;
 begin
   Result := WinThemes[Random(Length(WinThemes))];
-  Result.Volume := 5 * MusicLevel() / 100;
+  Result.Volume := 5 * MusicLevelToVolume();
 end;
 
 function TAudioComponent.RandomLoseTheme(): TCastleSound;
 begin
   Result := LoseThemes[Random(Length(LoseThemes))];
-  Result.Volume := 5 * MusicLevel() / 100;
+  Result.Volume := 5 * MusicLevelToVolume();
 end;
 
 function TAudioComponent.RandomFightSound(): TCastleSound;
 begin
   Result := FightSounds[Random(Length(FightSounds))];
-  Result.Volume := MusicLevel() / 100;
+  Result.Volume := SoundLevelToVolume();
 end;
 
 procedure TAudioComponent.PlaySoundByName(const AName: string);
@@ -125,7 +125,7 @@ begin
   LPlayingSound := TCastlePlayingSound.Create(nil);
   LPlayingSound.FreeOnStop := True;
   LPlayingSound.Sound := LSound;
-  LPlayingSound.Volume := MusicLevel() / 100;
+  LPlayingSound.Volume := SoundLevelToVolume();
   SoundEngine.Play(LPlayingSound);
 end;
 

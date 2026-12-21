@@ -70,7 +70,7 @@
             ],
             "TranslationPersistent" : {
               "$$ClassName" : "TCastleVector3Persistent",
-              "X" : -2.0000000000000000E+002,
+              "X" : -6.0000000000000000E+002,
               "Y" : -2.0000000000000000E+002
             }
           }

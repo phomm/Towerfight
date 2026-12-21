@@ -531,6 +531,35 @@
               "VerticalAnchorParent" : "vpTop",
               "VerticalAnchorSelf" : "vpTop",
               "Width" : 3.0000000000000000E+002
+            },
+            {
+              "$$ClassName" : "TCastleIntegerSlider",
+              "Background" : {
+                "$$ClassName" : "TCastleImagePersistent",
+                "Url" : "castle-data:/resources/cell-old.png"
+              },
+              "Caption" : "Sound",
+              "Height" : 5.0000000000000000E+001,
+              "Max" : 100,
+              "Name" : "SliderSoundLevel",
+              "Thumb" : {
+                "$$ClassName" : "TCastleImagePersistent",
+                "ColorPersistent" : {
+                  "$$ClassName" : "TCastleColorPersistent",
+                  "Blue" : 4.8627451062202454E-001,
+                  "Green" : 6.9019609689712524E-001,
+                  "Red" : 8.3529412746429443E-001
+                },
+                "Url" : "castle-data:/resources/marker.png"
+              },
+              "TranslationPersistent" : {
+                "$$ClassName" : "TCastleVector2Persistent",
+                "X" : 5.0000000000000000E+001,
+                "Y" : -2.6600000000000000E+002
+              },
+              "VerticalAnchorParent" : "vpTop",
+              "VerticalAnchorSelf" : "vpTop",
+              "Width" : 3.0000000000000000E+002
             }
           ]
         }
