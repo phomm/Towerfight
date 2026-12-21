@@ -132,6 +132,8 @@ begin
 end;
 
 procedure TViewLeaders.SwitchDifficulty(AButton: TCastleButton);
+const
+  Template = '%d             %d         %s';
 var
   LButton: TCastleUserInterface;
   LLeader: TLeader;
@@ -148,7 +150,8 @@ begin
     if LLeader.Difficulty = Ord(NDifficulty(FCurrentDifficultyButton.Tag)) - 1 then
     begin
       LLabel := TCastleLabel.Create(GroupLeaders);
-      LLabel.Caption := Format('%d             %d         %s', [LLeader.Number, LLeader.Score, LLeader.Name]);
+      LLabel.FontScale := 1.5;
+      LLabel.Caption := Format(Template, [LLeader.Number, LLeader.Score, LLeader.Name]);
       GroupLeaders.InsertFront(LLabel);
     end;
 end;

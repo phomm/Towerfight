@@ -329,6 +329,11 @@
       "$$ClassName" : "TCastleVerticalGroup",
       "Name" : "VerticalGroup1",
       "Spacing" : 2.0000000000000000E+000,
+      "TranslationPersistent" : {
+        "$$ClassName" : "TCastleVector2Persistent",
+        "X" : 1.0000000000000000E+001,
+        "Y" : -1.0000000000000000E+001
+      },
       "VerticalAnchorParent" : "vpTop",
       "VerticalAnchorSelf" : "vpTop",
       "$Children" : [
@@ -1032,7 +1037,7 @@
           "Stretch" : true,
           "TranslationPersistent" : {
             "$$ClassName" : "TCastleVector2Persistent",
-            "Y" : -2.4944000244140625E+002
+            "Y" : -2.4943998718261719E+002
           },
           "VerticalAnchorParent" : "vpTop",
           "VerticalAnchorSelf" : "vpTop",

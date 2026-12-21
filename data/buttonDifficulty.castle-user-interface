@@ -24,13 +24,13 @@
     "Red" : 1.0000000000000000E+000
   },
   "CustomTextColorUse" : true,
-  "Height" : 7.0000000000000000E+001,
+  "FontSize" : 5.0000000000000000E+001,
   "Image" : {
     "$$ClassName" : "TCastleImagePersistent"
   },
   "Name" : "ButtonDifficultyTemplate",
   "Toggle" : true,
-  "Width" : 3.0000000000000000E+002,
+  "Width" : 4.0000000000000000E+002,
   "$NonVisualComponents" : [
     {
       "$$ClassName" : "TCastleFog",

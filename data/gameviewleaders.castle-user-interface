@@ -35,12 +35,17 @@
       "$$ClassName" : "TCastleVerticalGroup",
       "Name" : "VerticalGroup1",
       "Spacing" : 5.0000000000000000E+001,
+      "TranslationPersistent" : {
+        "$$ClassName" : "TCastleVector2Persistent",
+        "X" : 3.0000000000000000E+001,
+        "Y" : -3.0000000000000000E+001
+      },
       "VerticalAnchorParent" : "vpTop",
       "VerticalAnchorSelf" : "vpTop",
       "$Children" : [
         {
           "$$ClassName" : "TCastleButton",
-          "Caption" : "Menu",
+          "Caption" : "< Menu",
           "CustomBackground" : true,
           "CustomBackgroundDisabled" : {
             "$$ClassName" : "TCastleImagePersistent"
@@ -84,8 +89,10 @@
           },
           "FontSize" : 7.0000000000000000E+001,
           "Image" : {
-            "$$ClassName" : "TCastleImagePersistent"
+            "$$ClassName" : "TCastleImagePersistent",
+            "Url" : "castle-data:/resources/refresh.png"
           },
+          "ImageScale" : 2.0000000298023224E-001,
           "Name" : "ButtonSync",
           "PaddingHorizontal" : 2.0000000000000000E+001,
           "PaddingVertical" : 2.0000000000000000E+001,
@@ -98,6 +105,7 @@
         },
         {
           "$$ClassName" : "TCastleVerticalGroup",
+          "Alignment" : "hpMiddle",
           "Name" : "GroupDifficulty",
           "TranslationPersistent" : {
             "$$ClassName" : "TCastleVector2Persistent",
@@ -109,7 +117,7 @@
             {
               "$$ClassName" : "TCastleButton",
               "AutoSize" : false,
-              "Caption" : "Difficulty",
+              "Caption" : "Difficulty :",
               "CustomBackground" : true,
               "CustomBackgroundDisabled" : {
                 "$$ClassName" : "TCastleImagePersistent"
@@ -124,8 +132,10 @@
               "CustomBackgroundPressed" : {
                 "$$ClassName" : "TCastleImagePersistent"
               },
-              "FontSize" : 5.0000000000000000E+001,
+              "FontScale" : 1.5000000000000000E+000,
               "Height" : 8.0000000000000000E+001,
+              "HorizontalAnchorParent" : "hpMiddle",
+              "HorizontalAnchorSelf" : "hpMiddle",
               "Image" : {
                 "$$ClassName" : "TCastleImagePersistent"
               },
@@ -150,6 +160,10 @@
       "HorizontalAnchorSelf" : "hpMiddle",
       "Name" : "ImageControl1",
       "Stretch" : true,
+      "TranslationPersistent" : {
+        "$$ClassName" : "TCastleVector2Persistent",
+        "X" : 2.0000000000000000E+002
+      },
       "VerticalAnchorParent" : "vpMiddle",
       "VerticalAnchorSelf" : "vpMiddle",
       "$Children" : [
@@ -161,6 +175,7 @@
           "$Children" : [
             {
               "$$ClassName" : "TCastleLabel",
+              "FontScale" : 1.5000000000000000E+000,
               "Name" : "LabelTitle",
               "Text" : [
                 "Place       Scores      Name"
@@ -181,13 +196,14 @@
               "TranslationPersistent" : {
                 "$$ClassName" : "TCastleVector2Persistent",
                 "X" : 1.0000000000000000E+002,
-                "Y" : -1.4400000000000000E+002
+                "Y" : -1.5600000000000000E+002
               },
               "VerticalAnchorParent" : "vpTop",
               "VerticalAnchorSelf" : "vpTop",
               "$Children" : [
                 {
                   "$$ClassName" : "TCastleLabel",
+                  "FontScale" : 1.5000000000000000E+000,
                   "Name" : "Label1",
                   "Text" : [
                     "1               5000       Winner"
@@ -202,6 +218,7 @@
                 },
                 {
                   "$$ClassName" : "TCastleLabel",
+                  "FontScale" : 1.5000000000000000E+000,
                   "Name" : "Label2",
                   "Text" : [
                     "2               4900       Winner"
@@ -209,13 +226,14 @@
                   "TranslationPersistent" : {
                     "$$ClassName" : "TCastleVector2Persistent",
                     "X" : 2.0000000000000000E+001,
-                    "Y" : -5.4000000000000000E+001
+                    "Y" : -6.6000000000000000E+001
                   },
                   "VerticalAnchorParent" : "vpTop",
                   "VerticalAnchorSelf" : "vpTop"
                 },
                 {
                   "$$ClassName" : "TCastleLabel",
+                  "FontScale" : 1.5000000000000000E+000,
                   "Name" : "Label3",
                   "Text" : [
                     "3               4800       Winner"
@@ -223,13 +241,14 @@
                   "TranslationPersistent" : {
                     "$$ClassName" : "TCastleVector2Persistent",
                     "X" : 2.0000000000000000E+001,
-                    "Y" : -8.8000000000000000E+001
+                    "Y" : -1.1200000000000000E+002
                   },
                   "VerticalAnchorParent" : "vpTop",
                   "VerticalAnchorSelf" : "vpTop"
                 },
                 {
                   "$$ClassName" : "TCastleLabel",
+                  "FontScale" : 1.5000000000000000E+000,
                   "Name" : "Label4",
                   "Text" : [
                     "4               4700       Winner"
@@ -237,13 +256,14 @@
                   "TranslationPersistent" : {
                     "$$ClassName" : "TCastleVector2Persistent",
                     "X" : 2.0000000000000000E+001,
-                    "Y" : -1.2200000000000000E+002
+                    "Y" : -1.5800000000000000E+002
                   },
                   "VerticalAnchorParent" : "vpTop",
                   "VerticalAnchorSelf" : "vpTop"
                 },
                 {
                   "$$ClassName" : "TCastleLabel",
+                  "FontScale" : 1.5000000000000000E+000,
                   "Name" : "Label5",
                   "Text" : [
                     "5               4600       Winner"
@@ -251,7 +271,7 @@
                   "TranslationPersistent" : {
                     "$$ClassName" : "TCastleVector2Persistent",
                     "X" : 2.0000000000000000E+001,
-                    "Y" : -1.5600000000000000E+002
+                    "Y" : -2.0400000000000000E+002
                   },
                   "VerticalAnchorParent" : "vpTop",
                   "VerticalAnchorSelf" : "vpTop"

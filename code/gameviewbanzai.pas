@@ -26,6 +26,7 @@ type
     procedure Start; override;
   private
     FScalingBehavior: TScalingBehavior;
+    FOriginalVolume: Single;
     procedure TimerCloseTick(Sender: TObject);
   end;
 
@@ -53,7 +54,9 @@ begin
   TimerClose.OnTimer := TimerCloseTick;  
   FScalingBehavior.ScaleAdd := Vector3(2, 2, 2);
   ImageBanzai.AddBehavior(FScalingBehavior);
-  SoundBanzai.Volume := SoundLevelToVolume();
+  if FOriginalVolume = 0 then
+    FOriginalVolume := SoundBanzai.Volume;
+  SoundBanzai.Volume := FOriginalVolume * SoundLevelToVolume();
   SoundEngine.Play(SoundBanzai);
 end;
 

@@ -26,7 +26,7 @@
     },
     {
       "$$ClassName" : "TCastleButton",
-      "Caption" : "Menu",
+      "Caption" : "< Menu",
       "CustomBackground" : true,
       "CustomBackgroundDisabled" : {
         "$$ClassName" : "TCastleImagePersistent"
@@ -48,6 +48,11 @@
       "Name" : "ButtonMenu",
       "PaddingHorizontal" : 2.0000000000000000E+001,
       "PaddingVertical" : 2.0000000000000000E+001,
+      "TranslationPersistent" : {
+        "$$ClassName" : "TCastleVector2Persistent",
+        "X" : 3.0000000000000000E+001,
+        "Y" : -3.0000000000000000E+001
+      },
       "VerticalAnchorParent" : "vpTop",
       "VerticalAnchorSelf" : "vpTop"
     },
@@ -98,6 +103,10 @@
       "HorizontalAnchorSelf" : "hpRight",
       "Name" : "ImageControl1",
       "Stretch" : true,
+      "TranslationPersistent" : {
+        "$$ClassName" : "TCastleVector2Persistent",
+        "X" : 2.0000000000000000E+001
+      },
       "VerticalAnchorParent" : "vpMiddle",
       "VerticalAnchorSelf" : "vpMiddle",
       "WidthFraction" : 8.3999997377395630E-001,
@@ -418,7 +427,7 @@
               "Spacing" : 7.0000000000000000E+001,
               "TranslationPersistent" : {
                 "$$ClassName" : "TCastleVector2Persistent",
-                "X" : 9.3500000000000000E+002
+                "X" : 9.6249993896484375E+002
               },
               "VerticalAnchorParent" : "vpMiddle",
               "VerticalAnchorSelf" : "vpMiddle",
@@ -450,7 +459,7 @@
                       "Stretch" : true,
                       "TranslationPersistent" : {
                         "$$ClassName" : "TCastleVector2Persistent",
-                        "X" : 1.0000000000000000E+002
+                        "X" : 1.0000000762939453E+002
                       },
                       "VerticalAnchorParent" : "vpMiddle",
                       "VerticalAnchorSelf" : "vpMiddle"
@@ -788,7 +797,11 @@
     {
       "$$ClassName" : "TCastleVerticalGroup",
       "Name" : "VerticalGroup1",
-      "Spacing" : 1.0000000000000000E+001,
+      "Spacing" : 2.0000000000000000E+001,
+      "TranslationPersistent" : {
+        "$$ClassName" : "TCastleVector2Persistent",
+        "X" : 1.0000000000000000E+001
+      },
       "VerticalAnchorParent" : "vpMiddle",
       "VerticalAnchorSelf" : "vpMiddle",
       "$Children" : [
@@ -840,7 +853,7 @@
             "$$ClassName" : "TCastleImagePersistent",
             "Url" : "castle-data:/resources/cell-old.png"
           },
-          "FontSize" : 7.0000000000000000E+001,
+          "FontSize" : 6.5000000000000000E+001,
           "Image" : {
             "$$ClassName" : "TCastleImagePersistent"
           },
@@ -850,7 +863,7 @@
           "Toggle" : true,
           "TranslationPersistent" : {
             "$$ClassName" : "TCastleVector2Persistent",
-            "Y" : -1.0215000152587891E+002
+            "Y" : -1.1214999389648438E+002
           },
           "VerticalAnchorParent" : "vpTop",
           "VerticalAnchorSelf" : "vpTop"
@@ -883,7 +896,7 @@
           "Toggle" : true,
           "TranslationPersistent" : {
             "$$ClassName" : "TCastleVector2Persistent",
-            "Y" : -2.0430000305175781E+002
+            "Y" : -2.2057498168945312E+002
           },
           "VerticalAnchorParent" : "vpTop",
           "VerticalAnchorSelf" : "vpTop"
@@ -916,7 +929,7 @@
           "Toggle" : true,
           "TranslationPersistent" : {
             "$$ClassName" : "TCastleVector2Persistent",
-            "Y" : -3.0645001220703125E+002
+            "Y" : -3.3272497558593750E+002
           },
           "VerticalAnchorParent" : "vpTop",
           "VerticalAnchorSelf" : "vpTop"
@@ -949,7 +962,7 @@
           "Toggle" : true,
           "TranslationPersistent" : {
             "$$ClassName" : "TCastleVector2Persistent",
-            "Y" : -4.0860000610351562E+002
+            "Y" : -4.4487496948242188E+002
           },
           "VerticalAnchorParent" : "vpTop",
           "VerticalAnchorSelf" : "vpTop"
@@ -982,7 +995,7 @@
           "Toggle" : true,
           "TranslationPersistent" : {
             "$$ClassName" : "TCastleVector2Persistent",
-            "Y" : -5.1075000000000000E+002
+            "Y" : -5.5702496337890625E+002
           },
           "VerticalAnchorParent" : "vpTop",
           "VerticalAnchorSelf" : "vpTop"
