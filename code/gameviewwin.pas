@@ -25,6 +25,7 @@ type
     procedure Resume; override;
     function Press(const Event: TInputPressRelease): Boolean; override;
   private
+    procedure EditNamePress(const Sender: TCastleUserInterface; const Event: TInputPressRelease; var Handled: Boolean);
     procedure ButtonMenuClick(Sender: TObject);
     procedure ButtonSubmitClick(Sender: TObject);
     procedure ButtonRandomNameClick(Sender: TObject);
@@ -63,6 +64,7 @@ begin
   ButtonRandomName.OnClick := ButtonRandomNameClick;
   SoundEngine.LoopingChannel[0].Sound := Audio.RandomWinTheme;
   ImageControl1.Exists := not IsSchool();
+  EditName.OnPress := EditNamePress;
   ClearBonuses();
 end;
 
@@ -144,6 +146,16 @@ begin
     BackToMenu();
     Exit(True); // key was handled
   end;
+end;
+
+procedure TViewWin.EditNamePress(const Sender: TCastleUserInterface; const Event: TInputPressRelease; var Handled: Boolean);
+const 
+  AllowedKeys: set of TKey = [keyBackspace, keySpace, keyA..keyZ, key0..key9, 
+    keyApostrophe, keyComma, keyMinus, keyPeriod, keyEqual, keyLeftBracket, keyRightBracket];
+begin
+  Handled := False;
+  if (Event.EventType = itKey) and not (Event.Key in AllowedKeys) then
+    Handled := True;
 end;
 
 procedure TViewWin.SubmitScores();
