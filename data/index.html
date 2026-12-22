@@ -36,14 +36,49 @@
 		width:100%;
 		height:100%;
 	}
+    html, body {
+      min-height: 100%;
+      margin: 0;
+    }
     body {
-      padding: 1em;
+      min-width: 0;
+      min-height: 100vh;
+      padding: 0;
+      background: linear-gradient(
+        to bottom,
+        #ad78b3 0%,
+        #bd7bb5 42%,
+        #d782a5 70%,
+        #f29372 100%
+      );
+      color: #30243c;
+    }
+    .container {
+      width: min(100%, 688px);
+      max-width: none;
+      margin: 0 auto;
+      padding: 24px;
     }
     .credits {
       font-size: smaller;
     }
     #castle-loading-info {
       font-style: italic;
+      line-height: 1.45;
+      color: #30243c;
+    }
+    #castle-loading-progress-container {
+      height: 12px;
+      overflow: hidden;
+      border-radius: 999px;
+      background-color: rgba(48, 36, 60, 0.14);
+    }
+    #castle-loading-progress-bar {
+      background-color: #b23968;
+      background-image: linear-gradient(90deg, #ed6fa5 0%, #c27fd0 52%, #72a5e8 100%);
+      background-repeat: no-repeat;
+      background-size: 100% 100%;
+      animation: none;
     }
     /* Add some space between the button and the content below it (console or credits) */
     button.btn-primary {
@@ -112,8 +147,8 @@
       Our code (in pas2js and WebAssembly) will update this.
       You can even remove this HTML element when customizing your HTML,
       CGE code will still work -- just ignoring this. -->
-    <div id="castle-loading-progress-container" class="progress" role="progressbar" aria-label="Animated striped example" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
-      <div id="castle-loading-progress-bar" class="progress-bar progress-bar-striped progress-bar-animated" style="width: 0%"></div>
+    <div id="castle-loading-progress-container" class="progress" role="progressbar" aria-label="Loading application" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+      <div id="castle-loading-progress-bar" class="progress-bar" style="width: 0%"></div>
     </div>
 
     <!-- Canvas for rendering.

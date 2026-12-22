@@ -216,7 +216,7 @@
               },
               "TranslationPersistent" : {
                 "$$ClassName" : "TCastleVector2Persistent",
-                "Y" : -7.2699996948242188E+001
+                "Y" : -7.2788154602050781E+001
               },
               "VerticalAnchorParent" : "vpTop",
               "VerticalAnchorSelf" : "vpTop"
@@ -268,7 +268,7 @@
               },
               "TranslationPersistent" : {
                 "$$ClassName" : "TCastleVector2Persistent",
-                "Y" : -1.4539999389648438E+002
+                "Y" : -1.4557630920410156E+002
               },
               "VerticalAnchorParent" : "vpTop",
               "VerticalAnchorSelf" : "vpTop"
@@ -320,7 +320,7 @@
               },
               "TranslationPersistent" : {
                 "$$ClassName" : "TCastleVector2Persistent",
-                "Y" : -2.1809999084472656E+002
+                "Y" : -2.1836447143554688E+002
               },
               "VerticalAnchorParent" : "vpTop",
               "VerticalAnchorSelf" : "vpTop"
@@ -366,7 +366,7 @@
                 "Url" : "castle-data:/resources/cge_logo.png"
               },
               "ImageLayout" : "ilTop",
-              "ImageScale" : 5.0000000000000000E-001,
+              "ImageScale" : 4.0000000596046448E-001,
               "Name" : "ButtonCastle",
               "Outline" : 1,
               "OutlineColorPersistent" : {
@@ -376,7 +376,7 @@
               },
               "TranslationPersistent" : {
                 "$$ClassName" : "TCastleVector2Persistent",
-                "Y" : -2.9079998779296875E+002
+                "Y" : -2.9115261840820312E+002
               },
               "VerticalAnchorParent" : "vpTop",
               "VerticalAnchorSelf" : "vpTop"
@@ -410,9 +410,9 @@
                 "Solve and <font color=\"#0000FF\">Win</font> if Your Level <font color=\"#0000FF\">>=</font> EL  ",
                 "and gain Levelups, otherwise <font color=\"#FF0000\">Lose</font>",
                 "In First tower you gain +Level ",
-                "same as EL, with every next tower",
-                "you get 1/(2T - 2) fraction of EL:",
-                "1/2 in tower 2, 1/4 in tower 3, etc."
+                "same as EL, in every next tower",
+                "you get reduced fraction of EL:",
+                "1/2 in t2, 1/4 in t3, 1/6 in t4, etc."
               ],
               "TranslationPersistent" : {
                 "$$ClassName" : "TCastleVector2Persistent",
@@ -427,7 +427,7 @@
               "Spacing" : 7.0000000000000000E+001,
               "TranslationPersistent" : {
                 "$$ClassName" : "TCastleVector2Persistent",
-                "X" : 9.6249993896484375E+002
+                "X" : 9.6250006103515625E+002
               },
               "VerticalAnchorParent" : "vpMiddle",
               "VerticalAnchorSelf" : "vpMiddle",
@@ -459,7 +459,7 @@
                       "Stretch" : true,
                       "TranslationPersistent" : {
                         "$$ClassName" : "TCastleVector2Persistent",
-                        "X" : 1.0000000762939453E+002
+                        "X" : 1.0000000000000000E+002
                       },
                       "VerticalAnchorParent" : "vpMiddle",
                       "VerticalAnchorSelf" : "vpMiddle"
@@ -796,8 +796,9 @@
     },
     {
       "$$ClassName" : "TCastleVerticalGroup",
-      "Name" : "VerticalGroup1",
-      "Spacing" : 2.0000000000000000E+001,
+      "Alignment" : "hpMiddle",
+      "Name" : "GroupButtons",
+      "Spacing" : 1.0000000000000000E+001,
       "TranslationPersistent" : {
         "$$ClassName" : "TCastleVector2Persistent",
         "X" : 1.0000000000000000E+001
@@ -824,6 +825,8 @@
             "Url" : "castle-data:/resources/cell-old.png"
           },
           "FontSize" : 7.0000000000000000E+001,
+          "HorizontalAnchorParent" : "hpMiddle",
+          "HorizontalAnchorSelf" : "hpMiddle",
           "Image" : {
             "$$ClassName" : "TCastleImagePersistent"
           },
@@ -854,6 +857,8 @@
             "Url" : "castle-data:/resources/cell-old.png"
           },
           "FontSize" : 6.5000000000000000E+001,
+          "HorizontalAnchorParent" : "hpMiddle",
+          "HorizontalAnchorSelf" : "hpMiddle",
           "Image" : {
             "$$ClassName" : "TCastleImagePersistent"
           },
@@ -863,7 +868,7 @@
           "Toggle" : true,
           "TranslationPersistent" : {
             "$$ClassName" : "TCastleVector2Persistent",
-            "Y" : -1.1214999389648438E+002
+            "Y" : -1.0215000152587891E+002
           },
           "VerticalAnchorParent" : "vpTop",
           "VerticalAnchorSelf" : "vpTop"
@@ -887,6 +892,8 @@
             "Url" : "castle-data:/resources/cell-old.png"
           },
           "FontSize" : 7.0000000000000000E+001,
+          "HorizontalAnchorParent" : "hpMiddle",
+          "HorizontalAnchorSelf" : "hpMiddle",
           "Image" : {
             "$$ClassName" : "TCastleImagePersistent"
           },
@@ -896,7 +903,7 @@
           "Toggle" : true,
           "TranslationPersistent" : {
             "$$ClassName" : "TCastleVector2Persistent",
-            "Y" : -2.2057498168945312E+002
+            "Y" : -2.0057499694824219E+002
           },
           "VerticalAnchorParent" : "vpTop",
           "VerticalAnchorSelf" : "vpTop"
@@ -920,6 +927,8 @@
             "Url" : "castle-data:/resources/cell-old.png"
           },
           "FontSize" : 7.0000000000000000E+001,
+          "HorizontalAnchorParent" : "hpMiddle",
+          "HorizontalAnchorSelf" : "hpMiddle",
           "Image" : {
             "$$ClassName" : "TCastleImagePersistent"
           },
@@ -929,7 +938,7 @@
           "Toggle" : true,
           "TranslationPersistent" : {
             "$$ClassName" : "TCastleVector2Persistent",
-            "Y" : -3.3272497558593750E+002
+            "Y" : -3.0272500610351562E+002
           },
           "VerticalAnchorParent" : "vpTop",
           "VerticalAnchorSelf" : "vpTop"
@@ -953,6 +962,8 @@
             "Url" : "castle-data:/resources/cell-old.png"
           },
           "FontSize" : 7.0000000000000000E+001,
+          "HorizontalAnchorParent" : "hpMiddle",
+          "HorizontalAnchorSelf" : "hpMiddle",
           "Image" : {
             "$$ClassName" : "TCastleImagePersistent"
           },
@@ -962,7 +973,7 @@
           "Toggle" : true,
           "TranslationPersistent" : {
             "$$ClassName" : "TCastleVector2Persistent",
-            "Y" : -4.4487496948242188E+002
+            "Y" : -4.0487500000000000E+002
           },
           "VerticalAnchorParent" : "vpTop",
           "VerticalAnchorSelf" : "vpTop"
@@ -986,6 +997,8 @@
             "Url" : "castle-data:/resources/cell-old.png"
           },
           "FontSize" : 7.0000000000000000E+001,
+          "HorizontalAnchorParent" : "hpMiddle",
+          "HorizontalAnchorSelf" : "hpMiddle",
           "Image" : {
             "$$ClassName" : "TCastleImagePersistent"
           },
@@ -995,7 +1008,7 @@
           "Toggle" : true,
           "TranslationPersistent" : {
             "$$ClassName" : "TCastleVector2Persistent",
-            "Y" : -5.5702496337890625E+002
+            "Y" : -5.0702499389648438E+002
           },
           "VerticalAnchorParent" : "vpTop",
           "VerticalAnchorSelf" : "vpTop"
