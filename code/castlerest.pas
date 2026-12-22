@@ -35,8 +35,8 @@ type
   function Serialize(AObject: TObject): TJSONObject;
 
   const 
-    ServerApiUrl = 'https://towerfightserver.onrender.com/api/leaders'; //'https://towerfight.ephyre.ru/api/leaders'; //}'https://localhost:7150/api/leaders';//'https://towerfightserver.onrender.com/api/leaders';  
-    ServerLoggingApiUrl = 'https://towerfightserver.onrender.com/api/banzai-log';
+    ServerApiUrl = 'https://tetraedercraft.org/api/leaders'; //'https://towerfight.ephyre.ru/api/leaders'; //}'https://localhost:7150/api/leaders';//'https://towerfightserver.onrender.com/api/leaders';  
+    ServerLoggingApiUrl = 'https://tetraedercraft.org/api/banzai-log';
 
 implementation
 
