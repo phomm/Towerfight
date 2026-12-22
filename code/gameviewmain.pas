@@ -13,7 +13,7 @@ uses
 // System
   Classes, generics.collections,
 // Castle  
-  CastleVectors, CastleUIControls, CastleControls, CastleKeysMouse, CastleComponentSerialize;
+  CastleVectors, CastleUIControls, CastleControls, CastleKeysMouse, CastleComponentSerialize, CastleColors;
 
 type
   TViewMain = class(TCastleView)
@@ -34,6 +34,8 @@ type
   private
     Buttons: TArray<TCastleButton>;
     IsExitRequested: Boolean;
+    FDefaultSliderColor, FActiveSliderColor: TCastleColor;
+    function SliderColor(AOn: Boolean): TCastleColor;
     procedure ButtonMotion(const Sender: TCastleUserInterface; const Event: TInputMotion; var Handled: Boolean);
     procedure ButtonExitClick(Sender: TObject);
     procedure ButtonStartClick(Sender: TObject);
@@ -134,18 +136,24 @@ begin
   SliderMusic.Value := MusicLevel();
   SliderMusic.OnChange := SliderMusicChange;
 
+  FDefaultSliderColor := SliderMusic.Thumb.Color;
+  FActiveSliderColor := Vector4(0.2, 0.7, 0.6, 1.0);
+
   SliderSoundLevel.Value := SoundLevel();
   SliderSoundLevel.OnChange := SliderSoundLevelChange;
 
   SliderFullscreen.Value := Ord(Fullscreen());
+  SliderFullscreen.Thumb.Color := SliderColor(Fullscreen());
   SliderFullscreen.OnChange := SliderFullscreenChange;
   SliderFullscreenChange(SliderFullscreen);
 
   SliderUseTimer.Value := Ord(UseTimer());
+  SliderUseTimer.Thumb.Color := SliderColor(UseTimer());
   SliderUseTimer.OnChange := SliderUseTimerChange;
   SliderUseTimerChange(SliderUseTimer);
 
   SliderAnalytics.Value := Ord(IsAnalytics());
+  SliderAnalytics.Thumb.Color := SliderColor(IsAnalytics());
   SliderAnalytics.OnChange := SliderAnalyticsChange;
   SliderAnalyticsChange(SliderAnalytics);
 
@@ -204,11 +212,8 @@ begin
 end;
 
 procedure TViewMain.SliderMusicChange(Sender: TObject);
-var
-  LMusicLevel: Integer;
 begin
-  LMusicLevel := (Sender as TCastleIntegerSlider).Value;
-  SetMusicLevel(LMusicLevel);
+  SetMusicLevel((Sender as TCastleIntegerSlider).Value);
   SoundEngine.LoopingChannel[0].Sound.Volume := MusicLevelToVolume();
 end;
 
@@ -217,21 +222,38 @@ begin
   SetSoundLevel((Sender as TCastleIntegerSlider).Value);
 end;
 
-procedure TViewMain.SliderFullscreenChange(Sender: TObject);
+function TViewMain.SliderColor(AOn: Boolean): TCastleColor;
 begin
-  SetFullscreen((Sender as TCastleIntegerSlider).Value = 1);
+  Result := IfThen<TCastleColor>(AOn, FActiveSliderColor, FDefaultSliderColor);
+end;
+
+procedure TViewMain.SliderFullscreenChange(Sender: TObject);
+var
+  LSlider: TCastleIntegerSlider;
+begin
+  LSlider := Sender as TCastleIntegerSlider;
+  SetFullscreen(LSlider.Value = 1);
+  LSlider.Thumb.Color := SliderColor(LSlider.Value = 1);
   LabelFullScreen.Caption := 'FullScreen: ' + IIF(FullScreen(), 'On', 'Off');
 end;
 
 procedure TViewMain.SliderUseTimerChange(Sender: TObject);
+var
+  LSlider: TCastleIntegerSlider;
 begin
-  SetUseTimer((Sender as TCastleIntegerSlider).Value = 1);
+  LSlider := Sender as TCastleIntegerSlider;
+  SetUseTimer(LSlider.Value = 1);
+  LSlider.Thumb.Color := SliderColor(LSlider.Value = 1);
   LabelUseTimer.Caption := 'Timer: ' + IIF(UseTimer(), 'On', 'Off');
 end;
 
 procedure TViewMain.SliderAnalyticsChange(Sender: TObject);
+var
+  LSlider: TCastleIntegerSlider;
 begin
-  SetIsAnalytics((Sender as TCastleIntegerSlider).Value = 1);
+  LSlider := Sender as TCastleIntegerSlider;
+  SetIsAnalytics(LSlider.Value = 1);
+  LSlider.Thumb.Color := SliderColor(LSlider.Value = 1);
   LabelAnalytics.Caption := 'Analytics: ' + IIF(IsAnalytics(), 'On', 'Off');
 end;
 

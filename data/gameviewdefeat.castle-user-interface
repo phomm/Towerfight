@@ -35,7 +35,7 @@
     },
     {
       "$$ClassName" : "TCastleButton",
-      "Caption" : "Menu",
+      "Caption" : "< Menu",
       "CustomBackground" : true,
       "CustomBackgroundDisabled" : {
         "$$ClassName" : "TCastleImagePersistent"
@@ -57,6 +57,11 @@
       "Name" : "ButtonMenu",
       "PaddingHorizontal" : 2.0000000000000000E+001,
       "PaddingVertical" : 2.0000000000000000E+001,
+      "TranslationPersistent" : {
+        "$$ClassName" : "TCastleVector2Persistent",
+        "X" : 3.0000000000000000E+001,
+        "Y" : -3.0000000000000000E+001
+      },
       "VerticalAnchorParent" : "vpTop",
       "VerticalAnchorSelf" : "vpTop"
     },
