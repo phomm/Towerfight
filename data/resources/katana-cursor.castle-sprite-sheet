@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas width="512" height="512" imagePath="katana-cursor.png">
+  <SubTexture x="0" y="408" fps="8" name="default_1" width="94" height="104"/>
+  <SubTexture x="94" y="408" name="default_2" width="94" height="104"/>
+  <SubTexture x="188" y="408" name="default_3" width="94" height="104"/>
+  <SubTexture x="282" y="408" name="default_4" width="94" height="104"/>
+  <SubTexture x="376" y="408" name="default_5" width="94" height="104"/>
+  <SubTexture x="0" y="304" name="default_6" width="94" height="104"/>
+  <SubTexture x="94" y="304" name="default_7" width="94" height="104"/>
+  <SubTexture x="188" y="304" name="default_8" width="94" height="104"/>
+</TextureAtlas>

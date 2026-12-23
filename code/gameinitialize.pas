@@ -29,7 +29,9 @@ uses SysUtils,
   , GameViewBanzai
   , GameViewScore
   {$endregion 'Castle Initialization Uses'}
-  , GameOptions;
+  , GameOptions
+  , GameCustomCursor
+;
 
 var
   Window: TCastleWindow;
@@ -71,6 +73,8 @@ begin
   Window.Container.View := ViewMain;
   Window.OnCloseQuery := ViewMain.WindowCloseQuery;
   ApplicationProperties.OnUpdate.Add(ViewMain.WindowCloseExecute);
+  if ApplicationProperties.ShowUserInterfaceToQuit then
+    Window.Controls.InsertFront(TCustomCursor.Instance())
 end;
 
 initialization
