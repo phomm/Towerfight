@@ -269,8 +269,8 @@ begin
     Exit;
   end;
   
-  (Sender as TCastleButton).ImageScale := 0.08;
-  (Sender as TCastleButton).ImageScale := 0.08;
+  (Sender as TCastleButton).ImageScale := 0.3;
+  (Sender as TCastleButton).ImageScale := 0.3;
   if Sender <> ButtonOptions then
     GroupOptions.Exists := False;
   if Sender <> ButtonStart then

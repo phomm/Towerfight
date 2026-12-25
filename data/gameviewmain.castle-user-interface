@@ -25,8 +25,6 @@
         "$$ClassName" : "TCastleImagePersistent",
         "Url" : "castle-data:/resources/logo-banzai.png"
       },
-      "HorizontalAnchorParent" : "hpRight",
-      "HorizontalAnchorSelf" : "hpRight",
       "Name" : "ImageTitle",
       "VerticalAnchorParent" : "vpTop",
       "VerticalAnchorSelf" : "vpTop"
@@ -51,7 +49,7 @@
           "Stretch" : true,
           "VerticalAnchorParent" : "vpTop",
           "VerticalAnchorSelf" : "vpTop",
-          "Width" : 4.0000000000000000E+002
+          "Width" : 4.5000000000000000E+002
         },
         {
           "$$ClassName" : "TCastleButton",
@@ -81,7 +79,7 @@
           "HorizontalAnchorSelf" : "hpMiddle",
           "Image" : {
             "$$ClassName" : "TCastleImagePersistent",
-            "Url" : "castle-data:/resources/samurai-mask.png"
+            "Url" : "castle-data:/resources/hero-samurai.png"
           },
           "ImageScale" : 0.0000000000000000E+000,
           "Name" : "ButtonStart",
@@ -92,7 +90,7 @@
           },
           "VerticalAnchorParent" : "vpTop",
           "VerticalAnchorSelf" : "vpTop",
-          "Width" : 3.0000000000000000E+002
+          "Width" : 3.4000000000000000E+002
         },
         {
           "$$ClassName" : "TCastleImageControl",
@@ -111,7 +109,7 @@
           },
           "VerticalAnchorParent" : "vpTop",
           "VerticalAnchorSelf" : "vpTop",
-          "Width" : 4.0000000000000000E+002
+          "Width" : 4.5000000000000000E+002
         },
         {
           "$$ClassName" : "TCastleButton",
@@ -136,7 +134,7 @@
           "HorizontalAnchorSelf" : "hpMiddle",
           "Image" : {
             "$$ClassName" : "TCastleImagePersistent",
-            "Url" : "castle-data:/resources/samurai-mask.png"
+            "Url" : "castle-data:/resources/hero-samurai.png"
           },
           "ImageScale" : 0.0000000000000000E+000,
           "Name" : "ButtonCredits",
@@ -147,7 +145,7 @@
           },
           "VerticalAnchorParent" : "vpTop",
           "VerticalAnchorSelf" : "vpTop",
-          "Width" : 3.0000000000000000E+002
+          "Width" : 3.4000000000000000E+002
         },
         {
           "$$ClassName" : "TCastleImageControl",
@@ -166,7 +164,7 @@
           },
           "VerticalAnchorParent" : "vpTop",
           "VerticalAnchorSelf" : "vpTop",
-          "Width" : 4.0000000000000000E+002
+          "Width" : 4.5000000000000000E+002
         },
         {
           "$$ClassName" : "TCastleButton",
@@ -191,7 +189,7 @@
           "HorizontalAnchorSelf" : "hpMiddle",
           "Image" : {
             "$$ClassName" : "TCastleImagePersistent",
-            "Url" : "castle-data:/resources/samurai-mask.png"
+            "Url" : "castle-data:/resources/hero-samurai.png"
           },
           "ImageScale" : 0.0000000000000000E+000,
           "Name" : "ButtonOptions",
@@ -202,7 +200,7 @@
           },
           "VerticalAnchorParent" : "vpTop",
           "VerticalAnchorSelf" : "vpTop",
-          "Width" : 3.0000000000000000E+002
+          "Width" : 3.4000000000000000E+002
         },
         {
           "$$ClassName" : "TCastleImageControl",
@@ -221,7 +219,7 @@
           },
           "VerticalAnchorParent" : "vpTop",
           "VerticalAnchorSelf" : "vpTop",
-          "Width" : 4.0000000000000000E+002
+          "Width" : 4.5000000000000000E+002
         },
         {
           "$$ClassName" : "TCastleButton",
@@ -251,7 +249,7 @@
           "HorizontalAnchorSelf" : "hpMiddle",
           "Image" : {
             "$$ClassName" : "TCastleImagePersistent",
-            "Url" : "castle-data:/resources/samurai-mask.png"
+            "Url" : "castle-data:/resources/hero-samurai.png"
           },
           "ImageScale" : 0.0000000000000000E+000,
           "Name" : "ButtonLeaders",
@@ -262,7 +260,7 @@
           },
           "VerticalAnchorParent" : "vpTop",
           "VerticalAnchorSelf" : "vpTop",
-          "Width" : 3.0000000000000000E+002
+          "Width" : 3.4000000000000000E+002
         },
         {
           "$$ClassName" : "TCastleImageControl",
@@ -281,7 +279,7 @@
           },
           "VerticalAnchorParent" : "vpTop",
           "VerticalAnchorSelf" : "vpTop",
-          "Width" : 4.0000000000000000E+002
+          "Width" : 4.5000000000000000E+002
         },
         {
           "$$ClassName" : "TCastleButton",
@@ -306,7 +304,7 @@
           "HorizontalAnchorSelf" : "hpMiddle",
           "Image" : {
             "$$ClassName" : "TCastleImagePersistent",
-            "Url" : "castle-data:/resources/samurai-mask.png"
+            "Url" : "castle-data:/resources/hero-samurai.png"
           },
           "ImageScale" : 0.0000000000000000E+000,
           "Name" : "ButtonExit",
@@ -317,7 +315,7 @@
           },
           "VerticalAnchorParent" : "vpTop",
           "VerticalAnchorSelf" : "vpTop",
-          "Width" : 3.0000000000000000E+002
+          "Width" : 3.4000000000000000E+002
         }
       ]
     },
@@ -337,16 +335,14 @@
       "$$ClassName" : "TCastleImageControl",
       "Content" : {
         "$$ClassName" : "TCastleImagePersistent",
-        "FlipHorizontal" : true,
-        "Url" : "castle-data:/resources/samurai.png"
+        "Url" : "castle-data:/resources/dragon-figure.png"
       },
-      "Exists" : false,
-      "HeightFraction" : 8.0000001192092896E-001,
+      "HeightFraction" : 1.0000000000000000E+000,
       "HorizontalAnchorParent" : "hpRight",
       "HorizontalAnchorSelf" : "hpRight",
       "Name" : "ImageSamuraiRight",
       "Stretch" : true,
-      "WidthFraction" : 3.0000001192092896E-001
+      "WidthFraction" : 4.0000000596046448E-001
     },
     {
       "$$ClassName" : "TCastleImageControl",
