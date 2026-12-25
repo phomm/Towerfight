@@ -192,6 +192,7 @@ var
     LLessonLabel: TCastleLabel;
     LCycleBehavior: TMoveCycleBehavior;
   begin
+    ClearBonuses();
     for LTowerIndex := 1 to High(Lessons) do
       for LStockindex := 1 to High(Lessons[1]) do
       begin
@@ -378,6 +379,9 @@ const
     (X: 1; Y: 0), // D, Right
     (X: 1; Y: 0)
   );
+  DigitKeys = [key1..key4];
+  NumpadKeys = [keyNumpad1..keyNumpad4];
+  WeaponKeys = DigitKeys + NumpadKeys;
 var
   LKey, W: Integer;
   LGroupTower: TCastleUserInterface;
@@ -387,7 +391,8 @@ begin
   if Result then Exit; // allow the ancestor to handle keys
   if FPause then Exit;
 
-  if Event.IsKey(keyEscape) or Event.IsKey(keyBackSpace) or Event.IsKey(keyEnter) then
+  if (Event.IsKey(keyEscape) or Event.IsKey(keyBackSpace) or Event.IsKey(keyEnter)) 
+    and (Container.CurrentFrontView = Self) then
   begin
     ButtonDefeat.DoClick();
     Exit(True); // key was handled
@@ -403,15 +408,11 @@ begin
     Exit(True); // key was handled
   end;
 
-  if Event.Key in [key1, key2, key3, key4] then
+  if Event.Key in WeaponKeys then
   begin
-    WeaponClick(NHeroWeapon(Ord(Event.Key) - Ord(key1)), True);    
-    Exit(True); // key was handled
-  end;
-
-  if Event.Key in [keyNumpad1, keyNumpad2, keyNumpad3, keyNumpad4] then
-  begin
-    WeaponClick(NHeroWeapon(Ord(Event.Key) - Ord(keyNumpad1)), True);    
+    W := Ord(Event.Key) - IIF(Event.Key in DigitKeys, Ord(key1), Ord(keyNumpad1));
+    if FWeapons[W].Enabled then
+      WeaponClick(NHeroWeapon(W), True);    
     Exit(True); // key was handled
   end;
 

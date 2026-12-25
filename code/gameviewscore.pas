@@ -76,7 +76,11 @@ begin
   FPlayingSound.Pitch := 10;
   FPlayingSound.Volume := SoundLevelToVolume();
   if ViewWin.Score <> TMap.Map.Hero.Level then
-    SoundEngine.Play(FPlayingSound);
+  begin
+    // store 1 additional level, as level bonues for seconds start count after timer
+    TMap.Map.Hero.IncLevel();
+    SoundEngine.Play(FPlayingSound);    
+  end;
 
   LTextColor := TextScore.Color;
   TextScore.CustomFont := Container.DefaultFont as TCastleFont;
@@ -105,7 +109,7 @@ end;
 procedure TViewScore.UpdateScore();
 begin
   PrintScore();
-  TMap.Map.Hero.Level := TMap.Map.Hero.Level + 1;
+  TMap.Map.Hero.IncLevel();
   Inc(FCounter);
   if FCounter >= 150 then
     StopScaling(False);
@@ -121,6 +125,7 @@ end;
 procedure TViewScore.TimerCloseTick(Sender: TObject);
 begin
   Container.View := ViewWin;
+  FScalingBehavior.Reset();
 end;
 
 function TViewScore.GetIsShown(): Boolean;
