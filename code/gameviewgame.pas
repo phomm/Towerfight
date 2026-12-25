@@ -9,7 +9,7 @@ uses
   Classes,
 // Castle
   CastleVectors, CastleUIControls, CastleControls, CastleKeysMouse, CastleComponentSerialize, 
-  CastleScene, CastleScenecore, castleviewport, x3dnodes, castlesoundengine,
+  CastleScene, CastleScenecore, castleviewport, x3dnodes, castlesoundengine, castleColors,
 // Own
   gameentities, roomcomponent, gameoptions, Behaviors;
 
@@ -48,6 +48,7 @@ type
     FWeaponButtonHighlights: array[1..3] of TCastleViewport;
     FSkip, FPause, FInternalWeaponSwitch: Boolean;
     FPosFrom, FPosTo: TVector2;
+    LevelUpColor1, LevelUpColor2: TCastleColorRGB;
     FAnimateWeaponTicks, FGameTicks: Integer;
     FRoomFight: TRoomComponent;
     FPlayingSound: TCastlePlayingSound;
@@ -96,7 +97,7 @@ uses
 // System
   SysUtils, 
 // Castle  
-  CastleLog, castlefonts, castleColors,
+  CastleLog, castlefonts,
 // Own
   Common, imagescomponent, AudioComponent, bonuscomponent, gameloghandler, 
   GameViewDefeat, gameviewmain, gameviewwin, gameviewformula, 
@@ -141,8 +142,6 @@ begin
 end;
 
 procedure TViewGame.Start();
-var 
-  LTextColor: TCastleColor;
   procedure SetupTowers();
   var
     LRoomComponent: TRoomComponent;
@@ -237,9 +236,9 @@ begin
   TextLevelUp.AddBehavior(FLevelupMoveBehavior);
   TextLevelUp.AddBehavior(FLevelUpLifetimeBehavior);
   TextLevelUp.Exists := False;
-  LTextColor := TextLevelUp.Color;
+  LevelUpColor1 := TextLevelUp.Color.RGB;
+  LevelUpColor2 := TextLevelUp.RenderOptions.WireframeColor;
   TextLevelUp.CustomFont := Container.DefaultFont as TCastleFont;
-  TextLevelUp.Color := LTextColor;
   FPlayingSound := TCastlePlayingSound.Create(Self);
   FPlayingSound.Sound := SoundTimer;
   FPlayingSound.Loop := True;
@@ -585,6 +584,7 @@ procedure TViewGame.RunLevelUpAnim();
 begin
   ViewportLevelUp.Translation := FRoomFight.LocalToContainerPosition(FRoomFight.Size * Vector2(0.25, -1), False);
   TextLevelUp.Translation := Vector3(0, 0, 0);
+  TextLevelUp.Color := HexToColor(ColorRGBToHex(LerpRgbInHsv(Random, LevelUpColor1, LevelUpColor2)));
   TextLevelUp.Caption := '+' + FRoomFight.ImageLeft.Tag.ToString();
   FLevelupMoveBehavior.SpeedX := 400 * (Random(4) - 2);
   FLevelupMoveBehavior.SpeedY := 900;

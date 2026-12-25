@@ -262,12 +262,17 @@
             "CastShadows" : false,
             "ColorPersistent" : {
               "$$ClassName" : "TCastleColorPersistent",
-              "Blue" : 0.0000000000000000E+000,
+              "Blue" : 6.8627452850341797E-001,
               "Red" : 0.0000000000000000E+000
             },
             "Name" : "TextLevelUp",
             "RenderOptions" : {
-              "$$ClassName" : "TCastleScene.TSceneRenderOptions"
+              "$$ClassName" : "TCastleScene.TSceneRenderOptions",
+              "WireframeColorPersistent" : {
+                "$$ClassName" : "TCastleColorRGBPersistent",
+                "Green" : 8.7450981140136719E-001,
+                "Red" : 1.0000000000000000E+000
+              }
             },
             "ScalePersistent" : {
               "$$ClassName" : "TCastleVector3Persistent",
@@ -420,7 +425,7 @@
               "Name" : "ButtonGameTime",
               "TranslationPersistent" : {
                 "$$ClassName" : "TCastleVector2Persistent",
-                "X" : 4.4800003051757812E+002
+                "X" : 4.4800000000000000E+002
               },
               "VerticalAnchorParent" : "vpMiddle",
               "VerticalAnchorSelf" : "vpMiddle",
@@ -1037,7 +1042,7 @@
           "Stretch" : true,
           "TranslationPersistent" : {
             "$$ClassName" : "TCastleVector2Persistent",
-            "Y" : -2.4943998718261719E+002
+            "Y" : -2.4944001770019531E+002
           },
           "VerticalAnchorParent" : "vpTop",
           "VerticalAnchorSelf" : "vpTop",
