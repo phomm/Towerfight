@@ -8,7 +8,8 @@ uses
 // System
   Classes,
 // Castle
-  CastleVectors, CastleUIControls, CastleControls, CastleKeysMouse, CastleNotifications;
+  CastleVectors, CastleUIControls, CastleControls, CastleKeysMouse, CastleNotifications,
+  CastleViewport;
 
 type
   TViewWin = class(TCastleView)
@@ -18,6 +19,7 @@ type
     EditName: TCastleEdit;
     PanelNotifications: TCastleNotifications;
     ImageControl1: TCastleImageControl;
+    ViewportRoot: TCastleViewport;
   public
     Score: Integer;    
     constructor Create(AOwner: TComponent); override;
@@ -44,7 +46,7 @@ uses
 // System
   SysUtils, 
 // Castle
-  CastleSoundEngine, castlelog,
+  CastleSoundEngine, castlelog, X3DLoad,
 // Own
   audiocomponent, gameoptions, castleRest, gameentities, models, Common, bonuscomponent,
   gameviewmain, gameviewleaders, gameviewcredits;
@@ -59,6 +61,7 @@ end;
 procedure TViewWin.Start;
 begin
   inherited;
+  ViewportRoot.AddScreenEffect(LoadNode('castle-data:/resources/sakura_petals.x3dv'));
   ButtonMenu.OnClick := ButtonMenuClick;
   ButtonSubmit.OnClick := ButtonSubmitClick;
   ButtonRandomName.OnClick := ButtonRandomNameClick;

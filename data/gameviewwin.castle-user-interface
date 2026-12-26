@@ -1,7 +1,19 @@
 {
-  "$$ClassName" : "TCastleUserInterface",
+  "$$ClassName" : "TCastleViewport",
   "FullSize" : true,
-  "Name" : "RootGroup",
+  "Items" : {
+    "$$ClassName" : "TCastleRootTransform",
+    "PhysicsProperties" : {
+      "$$ClassName" : "TPhysicsProperties",
+      "LayerCollisions" : {
+        "$$ClassName" : "TCastleLayerCollisions"
+      },
+      "LayerNames" : {
+        "$$ClassName" : "TCastleLayerNames"
+      }
+    }
+  },
+  "Name" : "ViewportRoot",
   "$Children" : [
     {
       "$$ClassName" : "TCastleImageControl",
@@ -72,7 +84,7 @@
         "$$ClassName" : "TCastleImagePersistent",
         "ColorPersistent" : {
           "$$ClassName" : "TCastleColorPersistent",
-          "Alpha" : 6.2745100259780884E-001
+          "Alpha" : 5.0196081399917603E-001
         },
         "Url" : "castle-data:/resources/formulaback.png"
       },
@@ -238,5 +250,29 @@
       "$$ClassName" : "TCastleNotifications",
       "Name" : "PanelNotifications"
     }
-  ]
+  ],
+  "InternalDesignCamera" : {
+    "$$ClassName" : "TCastleCamera",
+    "Name" : "",
+    "Orthographic" : {
+      "$$ClassName" : "TCastleOrthographic"
+    },
+    "Perspective" : {
+      "$$ClassName" : "TCastlePerspective"
+    }
+  },
+  "InternalDesignNavigations[dnFly]" : {
+    "$$ClassName" : "TCastleWalkNavigationDesign",
+    "Name" : ""
+  },
+  "InternalDesignNavigations[dnExamine]" : {
+    "$$ClassName" : "TCastleExamineNavigationDesign",
+    "Exists" : false,
+    "Name" : ""
+  },
+  "InternalDesignNavigations[dn2D]" : {
+    "$$ClassName" : "TCastle2DNavigationDesign",
+    "Exists" : false,
+    "Name" : ""
+  }
 }

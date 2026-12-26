@@ -22,7 +22,7 @@ type
     GroupTowers: TCastleHorizontalGroup;
     FactoryTower, FactoryRoom, FactoryBonus: TCastleComponentFactory;
     BloodSplash0, BloodSplash1, BloodSplash2, SceneLessonArrow, SwordSlash: TCastleScene;
-    Viewport1, HighlightPlus, HighlightMinus, HighlightMultiply, ViewportLevelUp: TCastleViewport;
+    Viewport1, HighlightPlus, HighlightMinus, HighlightMultiply, ViewportLevelUp, ViewportRoot: TCastleViewport;
     ImageWeapon, ImageBonus, ImageBonusBack: TCastleImageControl;
     TimerBlood, TimerGame, TimerHint, TimerLesson: TCastleTimer;
     TextLevelUp: TCastleText;
@@ -97,7 +97,7 @@ uses
 // System
   SysUtils, 
 // Castle  
-  CastleLog, castlefonts,
+  CastleLog, castlefonts, X3DLoad,
 // Own
   Common, imagescomponent, AudioComponent, bonuscomponent, gameloghandler, 
   GameViewDefeat, gameviewmain, gameviewwin, gameviewformula, 
@@ -211,6 +211,7 @@ procedure TViewGame.Start();
   end;
 begin
   inherited;
+  ViewportRoot.AddScreenEffect(LoadNode('castle-data:/resources/sakura_petals.x3dv'));
   ButtonDefeat.OnClick := ButtonDefeatClick;
   ButtonDefeat.Caption := IIF(IsSchool(), 'Menu', 'SEPPUKU');
   WeaponNo.OnClick := ButtonWeaponClick;
