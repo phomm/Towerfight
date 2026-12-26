@@ -3,14 +3,15 @@ PROFILE Interchange
 
 DEF SakuraPetalsScreenEffect ScreenEffect {
   shaders DEF Shader ComposedShader {
-    inputOnly SFTime time
+    inputOnly SFFloat time
     language "GLSL"
     parts ShaderPart { type "FRAGMENT" url "sakura_petals.fs" }
   }
 }
 
-DEF Timer TimeSensor { stopTime 1 loop TRUE }
-ROUTE Timer.elapsedTime TO Shader.time
+# Keep cycleInterval equal to fallDuration in sakura_petals.fs.
+DEF Timer TimeSensor { cycleInterval 40 loop TRUE }
+ROUTE Timer.fraction_changed TO Shader.time
 
 DEF PS ProximitySensor { size 10000000 10000000 10000000 }
 ROUTE PS.enterTime TO Timer.startTime

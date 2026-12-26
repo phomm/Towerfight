@@ -216,7 +216,7 @@
               },
               "TranslationPersistent" : {
                 "$$ClassName" : "TCastleVector2Persistent",
-                "Y" : -7.2788154602050781E+001
+                "Y" : -7.2699996948242188E+001
               },
               "VerticalAnchorParent" : "vpTop",
               "VerticalAnchorSelf" : "vpTop"
@@ -232,7 +232,7 @@
                 "Alpha" : 1.0000000000000000E+000,
                 "Blue" : 7.0196080207824707E-001
               },
-              "Caption" : "www: ephyre team",
+              "Caption" : "web: ephyre team",
               "Cursor" : "mcHand",
               "CustomBackground" : true,
               "CustomBackgroundDisabled" : {
@@ -268,7 +268,7 @@
               },
               "TranslationPersistent" : {
                 "$$ClassName" : "TCastleVector2Persistent",
-                "Y" : -1.4557630920410156E+002
+                "Y" : -1.4539999389648438E+002
               },
               "VerticalAnchorParent" : "vpTop",
               "VerticalAnchorSelf" : "vpTop"
@@ -320,7 +320,7 @@
               },
               "TranslationPersistent" : {
                 "$$ClassName" : "TCastleVector2Persistent",
-                "Y" : -2.1836447143554688E+002
+                "Y" : -2.1809999084472656E+002
               },
               "VerticalAnchorParent" : "vpTop",
               "VerticalAnchorSelf" : "vpTop"
@@ -376,7 +376,7 @@
               },
               "TranslationPersistent" : {
                 "$$ClassName" : "TCastleVector2Persistent",
-                "Y" : -2.9115261840820312E+002
+                "Y" : -2.9079998779296875E+002
               },
               "VerticalAnchorParent" : "vpTop",
               "VerticalAnchorSelf" : "vpTop"
@@ -427,7 +427,7 @@
               "Spacing" : 7.0000000000000000E+001,
               "TranslationPersistent" : {
                 "$$ClassName" : "TCastleVector2Persistent",
-                "X" : 9.6250006103515625E+002
+                "X" : 9.6250000000000000E+002
               },
               "VerticalAnchorParent" : "vpMiddle",
               "VerticalAnchorSelf" : "vpMiddle",
@@ -903,7 +903,7 @@
           "Toggle" : true,
           "TranslationPersistent" : {
             "$$ClassName" : "TCastleVector2Persistent",
-            "Y" : -2.0057499694824219E+002
+            "Y" : -2.0057501220703125E+002
           },
           "VerticalAnchorParent" : "vpTop",
           "VerticalAnchorSelf" : "vpTop"

@@ -1,14 +1,23 @@
+#ifdef GL_ES
+  #ifdef GL_FRAGMENT_PRECISION_HIGH
+    precision highp float;
+  #else
+    precision mediump float;
+  #endif
+#endif
+
 uniform float time;
 
 const float strength = 5.0;
 const int maxPetals = 256;
-const float fallDuration = 40.0; // Seconds for a petal to cross the screen.
+const float fallDuration = 40.0; // Must match the X3D TimeSensor cycleInterval.
 const float fallSpeedVariation = 0.25; // Maximum speed deviation from average.
 const float windStrength = 0.03; // Horizontal sway as a fraction of screen width.
-const float windFrequency = 0.1; // Sway cycles per second.
+const float windFrequency = 0.1; // Sway cycles per second, rounded to loop smoothly.
 const float petalColorVariation = 0.15; // Maximum green-channel variation.
-const float petalBlur = 0.002; // Edge feather width as a fraction of screen height.
+const float petalBlur = 0.004; // Edge feather width as a fraction of screen height.
 const float petalSize = 0.005; // Minimum petal radius as a fraction of screen height.
+const float petalCullExtent = petalSize * 6.0 + petalBlur * 2.0;
 
 float hash(float n)
 {
@@ -27,17 +36,22 @@ void main(void)
   {
     if (float(i) >= strength * 10.0) break;
     float seed = float(i);
-    float fallSpeed = mix(1.0 - fallSpeedVariation,
-                          1.0 + fallSpeedVariation,
-                          hash(seed + 23.0));
-    float phase = fract(time * fallSpeed / fallDuration + seed * 0.137);
+    float speedPhase = hash(seed + 23.0);
+    float speedOffset = fallSpeedVariation *
+                        sin((time + speedPhase) * 6.2831853) / 6.2831853;
+    float phase = fract(time + speedOffset + seed * 0.137);
     float travel = phase * 1.24 - 0.12;
-    vec2 scatter = (vec2(hash(seed + 2.0), hash(seed + 5.0)) - 0.5);
-    float individualWindFrequency = windFrequency * mix(0.8, 1.2, hash(seed + 29.0));
+    vec2 scatter = (vec2(hash(seed + 2.0), hash(seed + 5.0)) - 0.5) * 2.0;
+    float windCyclesPerFall = floor(windFrequency * fallDuration + 0.5);
     float windPhase = hash(seed + 31.0);
-    float wind = sin((time * individualWindFrequency + windPhase) * 6.2831853) *
+    float wind = sin((time * windCyclesPerFall + windPhase) * 6.2831853) *
                  windStrength;
     vec2 center = vec2(travel + scatter.x + wind, 0.8 - travel + scatter.y);
+    float cullExtentX = petalCullExtent / aspect;
+    if (center.x < -cullExtentX || center.x > 1.0 + cullExtentX ||
+        center.y < -petalCullExtent || center.y > 1.0 + petalCullExtent)
+      continue;
+
     vec2 delta = uv - center;
     delta.x *= aspect;
     float angle = hash(seed + 11.0) * 6.2831853;
